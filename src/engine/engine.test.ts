@@ -243,3 +243,18 @@ describe("personal details", () => {
     tokens.forEach((t) => expect(["name", "city", "country", "countryEn", "job", "jobEn", "yearsDe", "yearsEn", "year"]).toContain(t));
   });
 });
+
+describe("pictures", () => {
+  it("every word picture belongs to a real word, and every lesson diagram exists", async () => {
+    const { WORD_PIC } = await import("../content/wordPics");
+    const { DIAGRAMS, IDEA_PIC } = await import("../content/diagrams");
+    const { WORD_BY_ID } = await import("../content/words");
+    const unknown = Object.keys(WORD_PIC).filter((id) => !WORD_BY_ID[id]);
+    expect(unknown).toEqual([]);
+    Object.entries(IDEA_PIC).forEach(([where, id]) => {
+      const [lesson, idea] = where.split("-").map(Number);
+      expect(DIAGRAMS[id], id).toBeTruthy();
+      expect(LESSONS[lesson].learn[idea], where).toBeTruthy();
+    });
+  });
+});

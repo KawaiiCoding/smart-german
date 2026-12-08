@@ -5,6 +5,11 @@ import type { Pair } from "../content/days";
 import { answerWord } from "../engine/store";
 import { FlipDeck } from "./FlipDeck";
 import { De } from "./common";
+import { WORD_PIC } from "../content/wordPics";
+
+// For a new word the picture appears with the meaning, so it cannot give the answer away;
+// in reviews it is part of the prompt.
+const pic = (id: string) => (WORD_PIC[id] ? <span style={{ fontSize: 44, lineHeight: 1.1 }} aria-hidden>{WORD_PIC[id]}</span> : null);
 
 /**
  * Vocabulary. New words are met receptively (German, then meaning). Reviews run in the productive
@@ -14,8 +19,8 @@ import { De } from "./common";
 export function WordDeck({ words, productive, onDone }: { words: Word[]; productive?: boolean; onDone: (known: number, total: number) => void }) {
   const known = useRef(0);
   const items = useMemo(() => words.map((w) => productive
-    ? { key: w.id, sayBack: w.de, front: <><Text size="xl">{w.en}</Text><Text size="sm" c="dimmed">Say the German, aloud.</Text></>, back: <De big>{w.de}</De> }
-    : { key: w.id, sayFront: w.de, front: <De big>{w.de}</De>, back: <Text size="xl">{w.en}</Text> }), [words, productive]);
+    ? { key: w.id, sayBack: w.de, front: <>{pic(w.id)}<Text size="xl">{w.en}</Text><Text size="sm" c="dimmed">Say the German, aloud.</Text></>, back: <De big>{w.de}</De> }
+    : { key: w.id, sayFront: w.de, front: <De big>{w.de}</De>, back: <>{pic(w.id)}<Text size="xl">{w.en}</Text></> }), [words, productive]);
   return (
     <FlipDeck items={items} revealLabel={productive ? "Check" : "Show meaning"} okLabel="Knew it"
       onFirst={(id, ok) => { if (ok) known.current++; answerWord(id, ok); }}

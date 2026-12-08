@@ -92,6 +92,9 @@ Procedures differ between offices; never present this as what every office does.
   Akkusativ or Dativ: explain the concept in simple words (who does it, what it is done to, who
   receives it, where it is), show the concrete word form (den, dem), and mention the grammar
   term at most once in small print.
+- Pictures are part of the method where they carry meaning: sentence patterns, place words,
+  roles, how the state is organised, and concrete vocabulary. Never add a picture as decoration,
+  and never to an abstract word.
 - Colour-coding is part of the method, not decoration: verb parts, connectors and case markers
   are coloured wherever German sentences are taught, so patterns are visible at a glance.
 - Must work well on a small phone (375 pt wide, iOS Safari).

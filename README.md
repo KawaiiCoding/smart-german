@@ -51,6 +51,10 @@ session order is derived from it in `src/engine/plan.ts`.
 - Earlier sentences are mixed into Build and Speak: interleaving (Pan et al. 2019).
 - Free talk repeats the same talk three times in shrinking time: 4/3/2 (de Jong & Perfetti 2011).
 - Reviews ask for the German from the meaning: productive retrieval (Webb 2009; Nakata).
+- Pictures are used only where they show the meaning: sentence patterns, place words, roles,
+  state structure, and concrete vocabulary. This follows the general finding that a picture plus
+  a word is remembered better than the word alone for things that can be pictured; no source was
+  checked for this project, and abstract words deliberately get no picture.
 - Word families are taught as sets, not as a decoding skill: morphological training helps taught
   words (d ≈ .34, Goodwin & Ahn 2013) but shows almost no transfer to untaught words in a reanalysis.
 

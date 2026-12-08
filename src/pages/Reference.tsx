@@ -14,6 +14,7 @@ import { Conversation } from "../exercises/Conversation";
 import { Appointment } from "../exercises/Appointment";
 import { LOYALTY } from "../content/loyalty";
 import { PrepReference } from "../exercises/PrepCards";
+import { Diagram, PatternGallery } from "../exercises/Diagram";
 import { ANNOUNCED_TOPICS, BRING, DECLARATION, DECLARATION_EN } from "../content/appointment";
 import { Tarzan } from "../exercises/Tarzan";
 import { De } from "../exercises/common";
@@ -55,10 +56,10 @@ function Tekamolo() {
       <p>When a sentence says <b>when</b>, <b>why</b>, <b>how</b> and <b>where</b> something happens, German usually puts them in exactly that order, after the verb. The word is a memory aid made from four German grammar words:</p>
       <table>
         <tbody>
-          <tr><td className="te">Te</td><td>temporal</td><td><b>when?</b></td><td className="te">morgen</td><td>tomorrow</td></tr>
-          <tr><td className="ka">Ka</td><td>kausal</td><td><b>why?</b></td><td className="ka">wegen des Termins</td><td>because of the appointment</td></tr>
-          <tr><td className="mo">Mo</td><td>modal</td><td><b>how?</b></td><td className="mo">mit dem Bus</td><td>by bus</td></tr>
-          <tr><td className="lo">Lo</td><td>lokal</td><td><b>where?</b></td><td className="lo">zum Amt</td><td>to the office</td></tr>
+          <tr><td>⏰</td><td className="te">Te</td><td>temporal</td><td><b>when?</b></td><td className="te">morgen</td><td>tomorrow</td></tr>
+          <tr><td>❓</td><td className="ka">Ka</td><td>kausal</td><td><b>why?</b></td><td className="ka">wegen des Termins</td><td>because of the appointment</td></tr>
+          <tr><td>🚌</td><td className="mo">Mo</td><td>modal</td><td><b>how?</b></td><td className="mo">mit dem Bus</td><td>by bus</td></tr>
+          <tr><td>📍</td><td className="lo">Lo</td><td>lokal</td><td><b>where?</b></td><td className="lo">zum Amt</td><td>to the office</td></tr>
         </tbody>
       </table>
       <p style={{ marginTop: 8 }}>
@@ -104,6 +105,10 @@ function AppointmentGuide() {
         </ol>
       </div>
       <div className="card">
+        <h3>Two pictures worth having in your head</h3>
+        <Stack gap="sm"><Diagram id="powers" /><Diagram id="elect" /></Stack>
+      </div>
+      <div className="card">
         <h3>Topics named in that report</h3>
         <p>{ANNOUNCED_TOPICS.map((q, i) => <span key={q}>{i > 0 && " · "}{QA[q].g.split(/[;,(]/)[0]}</span>)}</p>
         <p className="s">Lessons 15 to 19 cover them; each has its own conversation practice.</p>
@@ -131,6 +136,7 @@ function PrintPack() {
         <Text size="sm" c="dimmed">Blueprint, chunks, scripts, interview cards with model answers, paper games and the daily drill.</Text>
       </Group>
       <h2>1 · How German works</h2>
+      <div className="card"><h3>Sentence patterns at a glance</h3><PatternGallery /></div>
       <div dangerouslySetInnerHTML={{ __html: OS_HTML }} />
       <Tekamolo />
       <h2>2 · Chunks, connectors, scripts</h2>
@@ -187,7 +193,7 @@ export function Reference() {
           <Tabs.Tab value="freeze">Zero-Freeze drill</Tabs.Tab>
           <Tabs.Tab value="print">Print</Tabs.Tab>
         </Tabs.List>
-        <Tabs.Panel value="os" pt="md"><div className="ref"><Tekamolo /></div><Html html={OS_HTML} /></Tabs.Panel>
+        <Tabs.Panel value="os" pt="md"><div className="ref"><div className="card"><h3>Sentence patterns at a glance</h3><PatternGallery /></div><Tekamolo /></div><Html html={OS_HTML} /></Tabs.Panel>
         <Tabs.Panel value="preps" pt="md"><PrepReference /></Tabs.Panel>
         <Tabs.Panel value="chunks" pt="md"><div className="ref"><VerbList /></div></Tabs.Panel>
         <Tabs.Panel value="toolkit" pt="md"><Html html={TOOLKIT_HTML} /></Tabs.Panel>

@@ -114,7 +114,7 @@ export function Session({ day, onExit, onNext, startAt = 0, resume = false }: { 
     switch (step.k) {
       case "review": return <WordDeck productive words={step.words} onDone={(k, n) => { st.review = [k, n]; done(); }} />;
       case "spot": return <Spot spot={SPOT[day]} onDone={done} />;
-      case "learn": return <Learn ideas={L.learn} onDone={done} />;
+      case "learn": return <Learn ideas={L.learn} day={day} onDone={done} />;
       case "words": return <WordDeck words={step.words} onDone={(k, n) => { st.newKnown = k; st.newTotal = n; done(); }} />;
       case "listen": return <Listen sentences={step.s} onDone={(k, n) => { st.listen = [k, n]; done(); }} />;
       case "build": return <Build sentences={step.s} onDone={(k, n) => { st.build = [k, n]; done(); }} />;
