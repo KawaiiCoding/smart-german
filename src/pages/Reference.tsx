@@ -13,6 +13,7 @@ import { ZeroFreeze, PHASES, RULES, RESCUE } from "../exercises/ZeroFreeze";
 import { Conversation } from "../exercises/Conversation";
 import { Appointment } from "../exercises/Appointment";
 import { LOYALTY } from "../content/loyalty";
+import { PrepReference } from "../exercises/PrepCards";
 import { ANNOUNCED_TOPICS, BRING, DECLARATION, DECLARATION_EN } from "../content/appointment";
 import { Tarzan } from "../exercises/Tarzan";
 import { De } from "../exercises/common";
@@ -45,6 +46,29 @@ const TermBank = () => (
     ))}
   </>
 );
+
+/** TeKaMoLo in plain words: the usual order of the extra information in a sentence. */
+function Tekamolo() {
+  return (
+    <div className="card">
+      <h3>TeKaMoLo: the order of the extras</h3>
+      <p>When a sentence says <b>when</b>, <b>why</b>, <b>how</b> and <b>where</b> something happens, German usually puts them in exactly that order, after the verb. The word is a memory aid made from four German grammar words:</p>
+      <table>
+        <tbody>
+          <tr><td className="te">Te</td><td>temporal</td><td><b>when?</b></td><td className="te">morgen</td><td>tomorrow</td></tr>
+          <tr><td className="ka">Ka</td><td>kausal</td><td><b>why?</b></td><td className="ka">wegen des Termins</td><td>because of the appointment</td></tr>
+          <tr><td className="mo">Mo</td><td>modal</td><td><b>how?</b></td><td className="mo">mit dem Bus</td><td>by bus</td></tr>
+          <tr><td className="lo">Lo</td><td>lokal</td><td><b>where?</b></td><td className="lo">zum Amt</td><td>to the office</td></tr>
+        </tbody>
+      </table>
+      <p style={{ marginTop: 8 }}>
+        <span className="de" lang="de">Ich fahre <span className="te">morgen</span> <span className="ka">wegen des Termins</span> <span className="mo">mit dem Bus</span> <span className="lo">zum Amt</span>.</span>
+        <br /><span className="en">English runs almost the other way round: I am going <b>to the office</b> <b>by bus</b> <b>tomorrow</b>.</span>
+      </p>
+      <p className="s">You rarely need all four. With two, the order still holds: when before where (<span className="de" lang="de">Ich bin <span className="te">heute</span> <span className="lo">im Büro</span>.</span>). It is a default, not a law: whatever you want to stress can move to the front, and then the verb follows it (<span className="de" lang="de"><span className="te">Morgen</span> fahre ich zum Amt.</span>).</p>
+    </div>
+  );
+}
 
 /** The declaration every applicant signs, each line with its plain meaning and a simple way to say it. */
 function LoyaltyTable() {
@@ -108,7 +132,9 @@ function PrintPack() {
       </Group>
       <h2>1 · How German works</h2>
       <div dangerouslySetInnerHTML={{ __html: OS_HTML }} />
+      <Tekamolo />
       <h2>2 · Chunks, connectors, scripts</h2>
+      <PrepReference />
       <VerbList />
       <div dangerouslySetInnerHTML={{ __html: TOOLKIT_HTML }} />
       <h2>3 · The eight interview questions</h2>
@@ -150,6 +176,7 @@ export function Reference() {
       <Tabs defaultValue="os" keepMounted={false}>
         <Tabs.List>
           <Tabs.Tab value="os">How German works</Tabs.Tab>
+          <Tabs.Tab value="preps">Little words (in, an, auf …)</Tabs.Tab>
           <Tabs.Tab value="chunks">Verb chunks</Tabs.Tab>
           <Tabs.Tab value="toolkit">Connectors &amp; scripts</Tabs.Tab>
           <Tabs.Tab value="interview">Interview questions</Tabs.Tab>
@@ -160,7 +187,8 @@ export function Reference() {
           <Tabs.Tab value="freeze">Zero-Freeze drill</Tabs.Tab>
           <Tabs.Tab value="print">Print</Tabs.Tab>
         </Tabs.List>
-        <Tabs.Panel value="os" pt="md"><Html html={OS_HTML} /></Tabs.Panel>
+        <Tabs.Panel value="os" pt="md"><div className="ref"><Tekamolo /></div><Html html={OS_HTML} /></Tabs.Panel>
+        <Tabs.Panel value="preps" pt="md"><PrepReference /></Tabs.Panel>
         <Tabs.Panel value="chunks" pt="md"><div className="ref"><VerbList /></div></Tabs.Panel>
         <Tabs.Panel value="toolkit" pt="md"><Html html={TOOLKIT_HTML} /></Tabs.Panel>
         <Tabs.Panel value="interview" pt="md">

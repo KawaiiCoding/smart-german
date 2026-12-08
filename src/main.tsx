@@ -8,7 +8,15 @@ import App from "./App";
 import { unlockSpeechOnFirstTouch } from "./lib/speech";
 import { requestPersistence } from "./engine/store";
 
-registerSW({ immediate: true }); // caches the app so it keeps working offline; updates apply on the next launch
+// Caches the app so it keeps working offline. It also looks for a newer version whenever the app
+// comes back to the foreground, because an installed app can stay open in the background for days.
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, registration) {
+    if (!registration) return;
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void registration.update(); });
+  },
+});
 requestPersistence();
 
 unlockSpeechOnFirstTouch();

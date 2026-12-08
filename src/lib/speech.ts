@@ -26,13 +26,74 @@ function utter(text: string): SpeechSynthesisUtterance {
   return u;
 }
 
+// WebKit can garbage-collect an utterance that nothing references while it is still queued,
+// which ends in silence. Holding the current one here prevents that.
+let current: SpeechSynthesisUtterance | null = null;
+
+/** Pause the engine needs between a cancel and the next sentence. */
+export const GAP_MS = 180;
+/** How long to wait for a sentence to start before treating it as lost. */
+const START_TIMEOUT_MS = 600;
+
+let next: SpeechSynthesisUtterance | null = null; // the sentence that should play as soon as possible
+let timer: number | undefined;
+let handed: SpeechSynthesisUtterance | null = null; // given to the engine and not finished yet
+let handedStarted = false;
+let handedAt = 0;
+let lastCancel = 0;
+
+/**
+ * Play `u` now, replacing whatever is playing. The newest request always wins.
+ *
+ * What was measured in Safari, and what iOS requires, shapes this:
+ *  1. iOS only allows speech that starts synchronously inside a tap, until speech has started
+ *     once. So when the engine is idle, speak() is called at once, with no timer.
+ *  2. An utterance queued right after cancel() is often dropped. So after any cancel the next
+ *     sentence waits GAP_MS. (This path only runs when something was already playing, which on
+ *     iOS means speech is unlocked, so the timer is harmless.)
+ *  3. A cancel() sent before the previous utterance has actually started is lost: the old
+ *     sentence plays on and the new one queues up behind it. So the old one is cancelled only
+ *     once it has started.
+ *  4. Right after speak(), `speaking` and `pending` are still false, so the engine's own flags
+ *     cannot be trusted; `handed` is this module's record of what the engine holds.
+ */
+function start(u: SpeechSynthesisUtterance) {
+  current = u;
+  next = u;
+  pump();
+}
+
+function pump() {
+  window.clearTimeout(timer);
+  if (!next) return;
+  const now = Date.now();
+  if (speechSynthesis.paused) speechSynthesis.resume();
+  if (handed) {
+    if (!handedStarted && now - handedAt < START_TIMEOUT_MS) { timer = window.setTimeout(pump, 40); return; } // rule 3
+    speechSynthesis.cancel();
+    handed = null;
+    lastCancel = now;
+  } else if ((speechSynthesis.speaking || speechSynthesis.pending) && now - lastCancel > GAP_MS) {
+    speechSynthesis.cancel(); // something this module did not start, e.g. the unlock utterance
+    lastCancel = now;
+  }
+  const wait = lastCancel + GAP_MS - now; // rule 2
+  if (wait > 0) { timer = window.setTimeout(pump, wait); return; }
+  const u = next;
+  next = null;
+  handed = u;
+  handedStarted = false;
+  handedAt = now;
+  u.addEventListener("start", () => { if (handed === u) { handedStarted = true; if (next) pump(); } });
+  const done = () => { if (handed === u) handed = null; };
+  u.addEventListener("end", done);
+  u.addEventListener("error", done);
+  speechSynthesis.speak(u); // rule 1: synchronous when the engine was idle
+}
+
 export function say(text: string) {
   if (!supported()) return;
-  // Everything here stays synchronous: on iOS a speak() that is delayed by a timer loses the tap
-  // that allows it. cancel() clears anything still playing; resume() un-sticks a paused engine.
-  speechSynthesis.cancel();
-  speechSynthesis.resume();
-  speechSynthesis.speak(utter(text));
+  start(utter(text));
 }
 
 /**
@@ -63,12 +124,10 @@ export function soundCheck(): Promise<SoundCheck> {
   const info = { ...base, voices: speechSynthesis.getVoices().length, german: germanVoices().length, voice: v ? `${v.name} (${v.lang})` : "" };
   return new Promise((resolve) => {
     const u = utter("Guten Tag. Der Ton funktioniert.");
-    const timer = window.setTimeout(() => resolve({ ...info, result: "no response" }), 3000);
+    const timer = window.setTimeout(() => resolve({ ...info, result: "no response" }), 3000 + GAP_MS);
     u.onstart = () => { window.clearTimeout(timer); resolve({ ...info, result: "started" }); };
     u.onerror = (e) => { window.clearTimeout(timer); resolve({ ...info, result: `error: ${e.error}` }); };
-    speechSynthesis.cancel();
-    speechSynthesis.resume();
-    speechSynthesis.speak(u);
+    start(u);
   });
 }
 

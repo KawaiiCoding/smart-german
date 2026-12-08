@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ActionIcon, AppShell, Button, Card, Container, Group, Stack, Text, Title } from "@mantine/core";
 import { IconBook2, IconChartBar, IconHome, IconSettings } from "@tabler/icons-react";
-import { useStore } from "./engine/store";
+import { markFreeze, useStore } from "./engine/store";
 import { Placement } from "./pages/Placement";
 import { Home } from "./pages/Home";
 import { Session } from "./pages/Session";
@@ -41,14 +41,14 @@ export default function App() {
       <AppShell.Main>
         <Container size="lg" pb={60} px={{ base: 0, sm: "md" }}>
           {!s.placed ? <Placement />
-            : view.name === "session" ? <Session key={`${view.day}-${view.resume}`} day={view.day} resume={view.resume} onExit={() => go({ name: "home" })} />
+            : view.name === "session" ? <Session key={`${view.day}-${view.resume}`} day={view.day} resume={view.resume} onExit={() => go({ name: "home" })} onNext={(day) => go({ name: "session", day, resume: false })} />
             : view.name === "settings" ? <SettingsPage />
             : view.name === "progress" ? <ProgressPage />
             : view.name === "ref" ? <Reference />
             : view.name === "freeze" ? (
               <Stack maw={680} mx="auto" gap="md">
                 <div><Title order={2}>Zero-Freeze drill</Title><Text c="dimmed">Five minutes, aloud, every day. It trains starting to speak before analysis starts.</Text></div>
-                <Card withBorder padding="lg"><ZeroFreeze onDone={() => go({ name: "home" })} /></Card>
+                <Card withBorder padding="lg"><ZeroFreeze onDone={() => { markFreeze(); go({ name: "home" }); }} /></Card>
               </Stack>
             )
             : <Home onStart={(day, resume = false) => go({ name: "session", day, resume })} onFreeze={() => go({ name: "freeze" })} onProfile={() => go({ name: "settings" })} />}

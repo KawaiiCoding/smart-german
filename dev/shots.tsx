@@ -15,6 +15,7 @@ import { ProgressPage } from "../src/pages/Progress";
 import { Reference } from "../src/pages/Reference";
 import { Session } from "../src/pages/Session";
 import { SettingsPage } from "../src/pages/Settings";
+import { PrepReference } from "../src/exercises/PrepCards";
 
 const q = new URLSearchParams(location.search);
 const v = q.get("v") ?? "home";
@@ -38,6 +39,7 @@ const screen =
   : v === "progress" ? <ProgressPage />
   : v === "ref" ? <Reference />
   : v === "settings" ? <SettingsPage />
+  : v === "preps" ? <PrepReference />
   : v === "session" ? <Session day={+(q.get("day") ?? 0)} startAt={+(q.get("step") ?? 0)} onExit={() => {}} />
   : <Home onStart={() => {}} onFreeze={() => {}} onProfile={() => {}} />;
 

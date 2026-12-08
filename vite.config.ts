@@ -4,13 +4,18 @@ import { VitePWA } from "vite-plugin-pwa";
 
 // base "./" keeps every asset path relative, so the build works on GitHub Pages
 // under any repository name and also when opened from a local static server.
+// shown in Settings, so it is easy to tell whether a device runs the latest build
+const version = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+
 export default defineConfig({
   base: "./",
+  define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [
     react(),
     VitePWA({
-      // "prompt": a new version waits until the app is next opened, so an update never reloads a lesson in progress
-      registerType: "prompt",
+      // A new version takes over as soon as it is downloaded and the page reloads once. Sessions are
+      // saved after every step, so a reload lands on "Continue where you stopped".
+      registerType: "autoUpdate",
       manifest: {
         name: "Deutsch OS",
         short_name: "Deutsch OS",

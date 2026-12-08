@@ -15,6 +15,7 @@ export type Extra =
   | { k: "sim"; n: number; only?: number[]; mode?: "all" | "main" | "probe" }
   | { k: "talk"; topics: number[] } // steered conversation with interruptions
   | { k: "appointment" }
+  | { k: "preps" } // the little place words with their pictures
   | { k: "loyalty"; points: number[] }; // the declaration you sign, line by line // the whole appointment, start to finish
 
 export interface Lesson {
@@ -206,6 +207,7 @@ export const LESSONS: Lesson[] = [
       ["Ich bin seit einem Jahr in der Firma.", "I have been at the company for a year."],
     ],
     mono: { prompt: "Describe your way to work and where things are in your neighbourhood.", secs: 60, starters: ["Ich fahre mit …", "Ich gehe zum / zur …", "… ist neben …", "In der Nähe gibt es …"] },
+    x: [{ k: "preps" }],
   },
   {
     t: "Weil und dass",

@@ -13,7 +13,7 @@ import type { State } from "./store";
 import { DEFAULT_PROFILE, fill } from "../lib/profile";
 
 const T0 = 1_800_000_000_000;
-const blank = (): State => ({ v: 1, placed: false, placement: null, done: [], tested: [], cards: {}, skills: { listen: [0, 0], build: [0, 0], chunks: [0, 0] }, sim: {}, profile: { ...DEFAULT_PROFILE }, active: null, tarzan: 0, intro: {}, retry: [], log: [], pace: "normal", mute: false });
+const blank = (): State => ({ v: 1, placed: false, placement: null, done: [], tested: [], cards: {}, skills: { listen: [0, 0], build: [0, 0], chunks: [0, 0] }, sim: {}, profile: { ...DEFAULT_PROFILE }, active: null, freeze: [], tarzan: 0, intro: {}, retry: [], log: [], pace: "normal", mute: false });
 
 describe("spaced repetition", () => {
   it("recall is 100% right after review and 90% after one stability interval", () => {

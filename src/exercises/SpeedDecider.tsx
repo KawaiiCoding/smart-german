@@ -6,6 +6,8 @@ import { addSkill } from "../engine/store";
 import { shuffle } from "../lib/speech";
 import { auto, De } from "./common";
 import { FORM } from "../lib/colorize";
+import { PREP_BY_WORD } from "../content/prepositions";
+import { PrepPic } from "./PrepPic";
 
 const POOL = ["auf Akk", "auf Dat", "an Akk", "an Dat", "über Akk", "über Dat", "um Akk", "von Dat", "mit Dat", "für Akk", "nach Dat", "zu Dat", "bei Dat", "vor Dat", "vor Akk", "gegen Akk", "aus Dat"];
 const TWO_WAY = ["auf", "an", "über", "vor", "in"];
@@ -123,7 +125,10 @@ export function SpeedDecider({ n = 10, onDone }: { n?: number; onDone?: () => vo
             <Text fw={600} c={picked === correct ? "green" : "red"}>
               {picked === correct ? (streak === 3 ? "Richtig. Three in a row: ×1.5." : streak === 5 ? "Richtig. Five in a row: ×2." : "Richtig.") : picked === null ? `Too slow. It is ${v[0]} ${v[1]} + ${FORM[v[2]]}.` : `It is ${v[0]} ${v[1]} + ${FORM[v[2]]}.`}
             </Text>
-            <De>{v[3]}</De>
+            <Group gap="xs" wrap="nowrap" align="center">
+              {PREP_BY_WORD[v[1]] && <PrepPic kind={PREP_BY_WORD[v[1]].pic} size={40} />}
+              <De>{v[3]}</De>
+            </Group>
           </div>
           <Button rightSection={<IconArrowRight size={18} />} onClick={() => ask(k + 1)}>{k + 1 >= items.length ? "Result" : "Next"}</Button>
         </Group>

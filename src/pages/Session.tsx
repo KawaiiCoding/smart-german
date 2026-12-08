@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ActionIcon, Button, Card, Group, Progress, Stack, Table, Text, Title } from "@mantine/core";
+import { Button, Card, Group, Progress, Stack, Table, Text, Title } from "@mantine/core";
 import { IconArrowLeft, IconVolume, IconVolumeOff } from "@tabler/icons-react";
 import { LESSONS, type Pair } from "../content/days";
 import { SPOT } from "../content/spot";
@@ -7,6 +7,7 @@ import { currentDay, lessonWords, planSession, type Step } from "../engine/plan"
 import { nextPace, paceReason, type Pace } from "../engine/pace";
 import { getState, toggleMute, update, useStore } from "../engine/store";
 import { isDue } from "../engine/srs";
+import { say } from "../lib/speech";
 import { levelOf, pct, reviewTomorrow } from "../engine/insight";
 import { Learn } from "../exercises/Learn";
 import { WordDeck, SpeakDeck } from "../exercises/Decks";
@@ -22,6 +23,7 @@ import { SpeedDecider } from "../exercises/SpeedDecider";
 import { Conversation } from "../exercises/Conversation";
 import { Appointment } from "../exercises/Appointment";
 import { LoyaltyWalk } from "../exercises/LoyaltyWalk";
+import { PrepWalk } from "../exercises/PrepCards";
 
 export const STEP_INFO: Record<Step["k"], [title: string, why: string]> = {
   review: ["Review", "Words from earlier sessions that your memory is about to lose. You see the meaning: say the German aloud, then check."],
@@ -37,6 +39,7 @@ export const STEP_INFO: Record<Step["k"], [title: string, why: string]> = {
   talk: ["Conversation", "One topic the way it can go in the office: you answer, the caseworker interrupts and steers, you pick up."],
   appointment: ["The appointment", "Start to finish: documents, a short conversation on the topics, signing, reading the declaration aloud."],
   loyalty: ["The declaration, line by line", "These are lines from the declaration you sign. Understand each one and say it in your own words."],
+  preps: ["Little words with pictures", "in, an, auf, mit, für … One picture each. Green means it is there, red means it travels there."],
   lego: ["Sentence Lego", "Build sentences from bricks and say each one aloud."],
   tarzan: ["Upgrade", "Turn a blunt thought into proper German with two connectors."],
   mono: ["Free talk", "No script. The same talk three times, with less time each round."],
@@ -67,7 +70,7 @@ function refresh(steps: Step[], now: number): Step[] {
 }
 const emptyDeck = (st: Step) => (st.k === "words" || st.k === "review") && st.words.length === 0;
 
-export function Session({ day, onExit, startAt = 0, resume = false }: { day: number; onExit: () => void; startAt?: number; resume?: boolean }) {
+export function Session({ day, onExit, onNext, startAt = 0, resume = false }: { day: number; onExit: () => void; onNext?: (day: number) => void; startAt?: number; resume?: boolean }) {
   const s = useStore();
   // either continue the saved session of this lesson, or plan a new one
   const [init] = useState(() => {
@@ -122,10 +125,11 @@ export function Session({ day, onExit, startAt = 0, resume = false }: { day: num
       case "talk": return <Conversation topics={step.topics} onDone={done} />;
       case "appointment": return <Appointment onDone={done} />;
       case "loyalty": return <LoyaltyWalk points={step.points} onDone={done} />;
+      case "preps": return <PrepWalk onDone={done} />;
       case "lego": return <Lego onDone={done} />;
       case "tarzan": return <Tarzan onDone={done} />;
       case "mono": return <Mono {...L.mono} hideStarters={day >= 7} onDone={done} />;
-      case "summary": return <Summary day={day} stats={st} stepCount={steps.length - 1} onExit={onExit} />;
+      case "summary": return <Summary day={day} stats={st} stepCount={steps.length - 1} onExit={onExit} onNext={onNext ?? onExit} />;
     }
   };
 
@@ -133,10 +137,11 @@ export function Session({ day, onExit, startAt = 0, resume = false }: { day: num
     <Stack maw={680} mx="auto" gap="md">
       <Group justify="space-between" wrap="nowrap">
         <Button variant="subtle" size="compact-sm" leftSection={<IconArrowLeft size={16} />} onClick={onExit}>Overview</Button>
-        <Text size="sm" c="dimmed">Lesson {day + 1} · step {i + 1} of {steps.length}</Text>
-        <ActionIcon variant="subtle" aria-label={s.mute ? "Turn sound on" : "Turn sound off"} onClick={toggleMute}>
-          {s.mute ? <IconVolumeOff size={18} /> : <IconVolume size={18} />}
-        </ActionIcon>
+        <Text size="sm" c="dimmed">{i + 1} of {steps.length}</Text>
+        <Button variant={s.mute ? "light" : "subtle"} color={s.mute ? "red" : undefined} size="compact-sm" aria-label={s.mute ? "Turn automatic reading on" : "Turn automatic reading off"}
+          leftSection={s.mute ? <IconVolumeOff size={16} /> : <IconVolume size={16} />} onClick={() => { toggleMute(); if (getState().mute === false) say("Ton an."); }}>
+          {s.mute ? "Sound off" : "Sound on"}
+        </Button>
       </Group>
       <Progress value={(i / (steps.length - 1)) * 100} size="sm" />
       <div>
@@ -156,7 +161,7 @@ export function Session({ day, onExit, startAt = 0, resume = false }: { day: num
 
 interface Commit { prev: Pace; next: Pace; correct: number; total: number; counted: boolean }
 
-function Summary({ day, stats, stepCount, onExit }: { day: number; stats: Stats; stepCount: number; onExit: () => void }) {
+function Summary({ day, stats, stepCount, onExit, onNext }: { day: number; stats: Stats; stepCount: number; onExit: () => void; onNext: (day: number) => void }) {
   // computed once; the ref also stops React's development double-run from committing twice
   const commit = useRef<Commit | null>(null);
   const written = useRef(false);
@@ -215,7 +220,11 @@ function Summary({ day, stats, stepCount, onExit }: { day: number; stats: Stats;
         </Text>
         <Text size="sm">Course stage: {level.band}. {pct(level.score)} of the course target, from {level.evidence} scored answers and {level.selfRated} self-rated speaking rounds.</Text>
       </div>
-      <Group justify="flex-end"><Button onClick={onExit}>Back to overview</Button></Group>
+      <Text size="sm" fw={600}>{c.counted ? "That is today's session. One a day is the plan." : "You can come back to this lesson any time."}</Text>
+      <Group justify="flex-end">
+        {c.counted && next !== day && <Button variant="default" onClick={() => onNext(next)}>Start lesson {next + 1} now</Button>}
+        <Button onClick={onExit}>{c.counted ? "Finish for today" : "Back to overview"}</Button>
+      </Group>
     </Stack>
   );
 }

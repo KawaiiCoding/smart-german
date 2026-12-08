@@ -4,7 +4,7 @@
 export interface Profile {
   name: string;
   city: string;
-  country: string; // in German, e.g. "Kanada"
+  country: string; // in German, in the form used after "aus": "Kanada", "der Türkei", "den USA"
   countryEn: string;
   job: string; // in German, e.g. "Ingenieur" / "Ingenieurin"
   jobEn: string; // with article, e.g. "an engineer"

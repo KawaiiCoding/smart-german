@@ -33,15 +33,16 @@ export function Placement() {
 
   if (phase === "intro")
     return (
-      <Card withBorder padding="xl" maw={640} mx="auto" mt="xl">
-        <Stack>
-          <Title order={2}>Where should you start?</Title>
-          <Text>A short test of at most {MAX_ITEMS} questions finds your starting lesson. It gets harder when you answer correctly and easier when you do not, so it ends quickly either way.</Text>
-          <Text>If you do not know an answer, say so instead of guessing. A lucky guess would start you too far ahead.</Text>
+      <Card withBorder padding="lg" maw={640} mx="auto" mt="md">
+        <Stack gap="lg">
+          <Title order={2}>Where do you want to start?</Title>
           <Stack gap="xs">
-            <Button size="md" fullWidth onClick={() => setPhase("test")}>Take the placement test</Button>
-            <Button size="md" fullWidth variant="default" onClick={() => begin(0, 0, 0, 0)}
-              styles={{ label: { whiteSpace: "normal" }, root: { height: "auto", minHeight: 42, padding: "8px 14px" } }}>I am a beginner — start at lesson 1</Button>
+            <Button size="md" fullWidth onClick={() => begin(0, 0, 0, 0)}>Start with lesson 1</Button>
+            <Text size="sm" c="dimmed">For beginners. The course starts from the first sentence.</Text>
+          </Stack>
+          <Stack gap="xs">
+            <Button size="md" fullWidth variant="default" onClick={() => setPhase("test")}>Take the placement test</Button>
+            <Text size="sm" c="dimmed">If you already know some German: at most {MAX_ITEMS} short questions find your starting lesson. Choose “I don't know” instead of guessing.</Text>
           </Stack>
         </Stack>
       </Card>

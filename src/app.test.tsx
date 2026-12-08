@@ -36,8 +36,8 @@ describe("app", () => {
   it("a beginner can work through the whole first session, one step at a time", () => {
     vi.useFakeTimers();
     app();
-    click(/I am a beginner/);
-    click(/Start today's session/);
+    click(/Start with lesson 1/);
+    click(/Start today's lesson/);
     // 1 spot the pattern, then understand
     expect(screen.getByRole("heading", { name: "Spot the pattern" })).toBeTruthy();
     click(/Always in second position/); click(/See the rule/);
@@ -91,24 +91,30 @@ describe("app", () => {
     expect(getState().skills.listen[1]).toBeGreaterThanOrEqual(5);
     expect(getState().log).toHaveLength(1);
     expect(getState().log[0].total).toBe(getState().skills.listen[1] + 5);
-    click(/Back to overview/);
+    // a clear end, with the two choices: stop, or go on
+    expect(screen.getByText(/That is today's session/)).toBeTruthy();
+    expect(has(/Start lesson 2 now/)).toBe(true);
+    click(/Finish for today/);
+    expect(screen.getByRole("heading", { name: "Today's lesson is done" })).toBeTruthy();
+    expect(screen.getByText("Lesson done today")).toBeTruthy();
+    expect(has(/Start lesson 2 now anyway/)).toBe(true);
     expect(screen.getByText(LESSONS[1].t)).toBeTruthy();
   });
 
   it("progress, reference and a civic lesson with the simulator all render", () => {
     vi.useFakeTimers();
     app();
-    click(/I am a beginner/);
+    click(/Start with lesson 1/);
     click(/Progress/);
     expect(screen.getByText(/starting out/)).toBeTruthy();
     click(/Look up/);
-    for (const tab of ["Verb chunks", "Connectors & scripts", "Interview questions", "The appointment", "The declaration", "Civic terms", "Free practice", "Zero-Freeze drill", "Print", "How German works"]) {
+    for (const tab of ["Little words (in, an, auf …)", "Verb chunks", "Connectors & scripts", "Interview questions", "The appointment", "The declaration", "Civic terms", "Free practice", "Zero-Freeze drill", "Print", "How German works"]) {
       fireEvent.click(screen.getByRole("tab", { name: tab }));
     }
     click(/Today/);
     click(/All lessons/);
     click(/15\. Demokratie und Rechtsstaat/);
-    click(/Start today's session/);
+    click(/Start today's lesson/);
     let guard = 0;
     while (!screen.queryByRole("heading", { name: "Caseworker simulator" }) && guard++ < 20) click(/Skip this step/);
     click(/First question/);
@@ -136,12 +142,13 @@ describe("app", () => {
   it("speed-decider scores a round and Zero-Freeze opens from the home screen", () => {
     vi.useFakeTimers();
     app();
-    click(/I am a beginner/);
-    click(/Only five minutes today/);
+    click(/Start with lesson 1/);
+    click(/Start the 5-minute drill/);
     expect(screen.getByRole("heading", { name: "Zero-Freeze drill" })).toBeTruthy();
     click(/Start 5 minutes/);
     act(() => { vi.advanceTimersByTime(301_000); });
     click(/^Done$/);
+    expect(screen.getByText("Drill done today")).toBeTruthy();
     click(/Look up/);
     fireEvent.click(screen.getByRole("tab", { name: "Free practice" }));
     click(/Start 10 rounds/);
@@ -156,8 +163,8 @@ describe("app", () => {
 
   it("skipping every step does not finish the lesson, and StrictMode does not log twice", () => {
     render(<StrictMode><MantineProvider><App /></MantineProvider></StrictMode>);
-    click(/I am a beginner/);
-    click(/Start today's session/);
+    click(/Start with lesson 1/);
+    click(/Start today's lesson/);
     let guard = 0;
     while (has(/Skip this step/) && guard++ < 20) click(/Skip this step/);
     expect(screen.getByText(/not counted as finished/)).toBeTruthy();
@@ -169,8 +176,8 @@ describe("app", () => {
 
   it("a session that was left can be continued at the same step with its answers kept", () => {
     app();
-    click(/I am a beginner/);
-    click(/Start today's session/);
+    click(/Start with lesson 1/);
+    click(/Start today's lesson/);
     click(/Always in second position/); click(/See the rule/);
     click(/Next idea/); click(/Got it/);
     // ten of the 45 new words, then leave in the middle of the deck
@@ -181,7 +188,7 @@ describe("app", () => {
     expect(stored.active).toMatchObject({ day: 0, i: 2 });
     expect(Object.keys(stored.cards)).toHaveLength(10);
     expect(screen.getByText(/You stopped at step 3 of 8/)).toBeTruthy();
-    expect(has(/Start today's session/)).toBe(false);
+    expect(has(/Start today's lesson/)).toBe(false);
     click(/Continue where you stopped/);
     expect(screen.getByRole("heading", { name: "New words" })).toBeTruthy();
     expect(screen.getByText(`0 / ${NEW_WORDS.normal - 10}`)).toBeTruthy(); // only the words not yet answered
@@ -200,26 +207,30 @@ describe("app", () => {
 
   it("finishing a session leaves nothing to resume", () => {
     app();
-    click(/I am a beginner/);
-    click(/Start today's session/);
+    click(/Start with lesson 1/);
+    click(/Start today's lesson/);
     let guard = 0;
     while (has(/Skip this step/) && guard++ < 20) click(/Skip this step/);
     expect(getState().active).toBeNull();
     click(/Back to overview/);
     expect(has(/Continue where you stopped/)).toBe(false);
-    expect(has(/Start today's session/)).toBe(true);
+    expect(has(/Start today's lesson/)).toBe(true);
   });
 
   it("details entered under Settings appear in the practice sentences", () => {
     app();
-    click(/I am a beginner/);
+    click(/Start with lesson 1/);
     click("Settings");
     fireEvent.change(screen.getByLabelText("First name"), { target: { value: "Ana" } });
     fireEvent.change(screen.getByLabelText("City you live in"), { target: { value: "Musterstadt" } });
     expect(getState().profile).toMatchObject({ name: "Ana", city: "Musterstadt" });
+    // typing the country in English fills in the German form used after "aus"
+    fireEvent.change(screen.getByLabelText(/Country of origin, in English/), { target: { value: "Turkey" } });
+    expect(getState().profile).toMatchObject({ countryEn: "Turkey", country: "der Türkei" });
+    expect(document.body.textContent).toContain("Ich komme aus der Türkei");
     expect(document.body.textContent).toContain("Ich heiße Ana.");
     click(/Today/);
-    click(/Start today's session/);
+    click(/Start today's lesson/);
     click(/Always in second position/); click(/See the rule/);
     expect(document.body.textContent).toContain("Ich bin Ana.");
     expect(document.body.textContent).toContain("Ich wohne in Musterstadt.");

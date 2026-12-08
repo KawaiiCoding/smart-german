@@ -3,6 +3,7 @@ import { Button, Card, Group, NumberInput, SimpleGrid, Stack, Switch, Text, Text
 import { IconVolume } from "@tabler/icons-react";
 import { exportState, importState, resetAll, setProfile, toggleMute, useStore } from "../engine/store";
 import { DEFAULT_PROFILE } from "../lib/profile";
+import { germanCountry } from "../lib/countries";
 import { soundCheck, type SoundCheck } from "../lib/speech";
 import { De } from "../exercises/common";
 
@@ -48,8 +49,10 @@ export function SettingsPage() {
         <SimpleGrid cols={{ base: 1, xs: 2 }} mt="sm">
           <TextInput label="First name" value={p.name} onChange={(e) => setProfile({ name: e.currentTarget.value })} />
           <TextInput label="City you live in" value={p.city} onChange={(e) => setProfile({ city: e.currentTarget.value })} />
-          <TextInput label="Country of origin, in German" description="for example Kanada, Indien, die Türkei" value={p.country} onChange={(e) => setProfile({ country: e.currentTarget.value })} />
-          <TextInput label="Country of origin, in English" value={p.countryEn} onChange={(e) => setProfile({ countryEn: e.currentTarget.value })} />
+          <TextInput label="Country of origin, in English" description="the German form is filled in for you" value={p.countryEn}
+            onChange={(e) => { const en = e.currentTarget.value; const de = germanCountry(en); setProfile(de ? { countryEn: en, country: de } : { countryEn: en }); }} />
+          <TextInput label="In German, as said after „aus“" description={germanCountry(p.countryEn) ? "filled in from the English name; change it if you like" : "not in the built-in list: type it, for example Indien or der Türkei"}
+            value={p.country} onChange={(e) => setProfile({ country: e.currentTarget.value })} />
           <TextInput label="Your job, in German" description="for example Ingenieurin, Koch, Pflegerin" value={p.job} onChange={(e) => setProfile({ job: e.currentTarget.value })} />
           <TextInput label="Your job, in English, with a / an" value={p.jobEn} onChange={(e) => setProfile({ jobEn: e.currentTarget.value })} />
           <NumberInput label="Years you have lived in Germany" min={1} max={80} value={p.years} onChange={(v) => setProfile({ years: Number(v) || 1 })} />
@@ -67,7 +70,7 @@ export function SettingsPage() {
           <Button variant="default" leftSection={<IconVolume size={18} />} onClick={async () => setCheck(await soundCheck())}>Test the sound</Button>
         </Group>
         {check && <Text size="sm" mt="sm">{explain(check)}</Text>}
-        <Text size="xs" c="dimmed" mt="xs">The voice comes from your device, not from the internet, so it also works offline.</Text>
+        <Text size="xs" c="dimmed" mt="xs">The voice comes from your device, not from the internet, so it also works offline. On an iPhone, sound from web apps is muted while the silent switch is on.</Text>
       </Card>
 
       <Card withBorder>
@@ -82,6 +85,7 @@ export function SettingsPage() {
         </Group>
       </Card>
 
+      <Text size="xs" c="dimmed">App version: {__APP_VERSION__}. The app updates itself when a newer version is online.</Text>
       <Group justify="flex-end">
         <Button variant="subtle" color="red" onClick={() => { if (window.confirm("Delete all progress and start again with the placement test?")) resetAll(); }}>Reset all progress</Button>
       </Group>
