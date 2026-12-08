@@ -44,7 +44,7 @@ const screen =
   : <Home onStart={() => {}} onFreeze={() => {}} onProfile={() => {}} />;
 
 createRoot(document.getElementById("root")!).render(
-  <MantineProvider theme={createTheme({ primaryColor: "indigo", defaultRadius: "md" })} defaultColorScheme="light">
+  <MantineProvider theme={createTheme({ primaryColor: "indigo", defaultRadius: "md" })} defaultColorScheme="auto">
     <AppShell header={{ height: 52 }} padding="md">
       <AppShell.Header px="md"><Text fw={800} lh="52px">Deutsch OS</Text></AppShell.Header>
       <AppShell.Main><Container size="lg" pb={60} px={{ base: 0, sm: "md" }}>{screen}</Container></AppShell.Main>

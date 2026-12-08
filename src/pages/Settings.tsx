@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Button, Card, Group, NumberInput, SimpleGrid, Stack, Switch, Text, TextInput, Title } from "@mantine/core";
+import { Button, Card, Group, NumberInput, SegmentedControl, SimpleGrid, Stack, Switch, Text, TextInput, Title, useMantineColorScheme } from "@mantine/core";
 import { IconVolume } from "@tabler/icons-react";
-import { exportState, importState, resetAll, setProfile, toggleMute, useStore } from "../engine/store";
+import { exportState, importState, resetAll, setProfile, setSpeed, toggleMute, useStore } from "../engine/store";
 import { DEFAULT_PROFILE } from "../lib/profile";
 import { germanCountry } from "../lib/countries";
-import { soundCheck, type SoundCheck } from "../lib/speech";
+import { say, setSpeechRate, soundCheck, type SoundCheck } from "../lib/speech";
 import { De } from "../exercises/common";
 
 function saveBackup() {
@@ -38,6 +38,7 @@ export function explain(c: SoundCheck): string {
 export function SettingsPage() {
   const s = useStore();
   const [check, setCheck] = useState<SoundCheck | null>(null);
+  const { colorScheme, setColorScheme } = useMantineColorScheme();
   const p = s.profile;
   return (
     <Stack maw={720} mx="auto" gap="md">
@@ -65,12 +66,24 @@ export function SettingsPage() {
 
       <Card withBorder>
         <Text fw={600}>Sound</Text>
-        <Switch mt="xs" label="Read German aloud automatically" checked={!s.mute} onChange={toggleMute} />
+        <Switch mt="xs" label="Read German aloud automatically" description="Off = muted. Tapping a German sentence still plays it." checked={!s.mute} onChange={toggleMute} />
+        <Text size="sm" mt="md" mb={4}>Speaking speed</Text>
+        <SegmentedControl fullWidth value={String(s.speed)} aria-label="Speaking speed"
+          data={[{ label: "Slow", value: "0.7" }, { label: "Normal", value: "0.9" }, { label: "Fast", value: "1.05" }]}
+          onChange={(v) => { setSpeed(Number(v)); setSpeechRate(Number(v)); say("So klingt diese Geschwindigkeit."); }} />
         <Group mt="sm">
           <Button variant="default" leftSection={<IconVolume size={18} />} onClick={async () => setCheck(await soundCheck())}>Test the sound</Button>
         </Group>
         {check && <Text size="sm" mt="sm">{explain(check)}</Text>}
         <Text size="xs" c="dimmed" mt="xs">The voice comes from your device, not from the internet, so it also works offline. On an iPhone, sound from web apps is muted while the silent switch is on.</Text>
+      </Card>
+
+      <Card withBorder>
+        <Text fw={600}>Appearance</Text>
+        <Text size="sm" c="dimmed" mb="xs">Automatic follows your device's light or dark setting.</Text>
+        <SegmentedControl fullWidth value={colorScheme} aria-label="Appearance"
+          data={[{ label: "Automatic", value: "auto" }, { label: "Light", value: "light" }, { label: "Dark", value: "dark" }]}
+          onChange={(v) => setColorScheme(v as "auto" | "light" | "dark")} />
       </Card>
 
       <Card withBorder>

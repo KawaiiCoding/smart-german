@@ -5,8 +5,8 @@ import { createRoot } from "react-dom/client";
 import { MantineProvider, createTheme } from "@mantine/core";
 import { registerSW } from "virtual:pwa-register";
 import App from "./App";
-import { unlockSpeechOnFirstTouch } from "./lib/speech";
-import { requestPersistence } from "./engine/store";
+import { setSpeechRate, unlockSpeechOnFirstTouch } from "./lib/speech";
+import { getState, requestPersistence, subscribe } from "./engine/store";
 
 // Caches the app so it keeps working offline. It also looks for a newer version whenever the app
 // comes back to the foreground, because an installed app can stay open in the background for days.
@@ -20,6 +20,9 @@ registerSW({
 requestPersistence();
 
 unlockSpeechOnFirstTouch();
+// the voice follows the speed chosen in Settings, now and whenever it changes
+setSpeechRate(getState().speed);
+subscribe(() => setSpeechRate(getState().speed));
 
 const theme = createTheme({ primaryColor: "indigo", defaultRadius: "md" });
 

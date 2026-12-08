@@ -40,12 +40,13 @@ export interface State {
   log: SessionLog[];
   pace: Pace;
   mute: boolean;
+  speed: number; // speaking rate of the German voice; 1 is the voice's normal speed
 }
 
 const KEY = "deutsch-os.v1";
 const fresh = (): State => ({
   v: 1, placed: false, placement: null, done: [], tested: [], cards: {},
-  skills: { listen: [0, 0], build: [0, 0], chunks: [0, 0] }, sim: {}, profile: { ...DEFAULT_PROFILE }, active: null, freeze: [], tarzan: 0, intro: {}, retry: [], log: [], pace: "normal", mute: false,
+  skills: { listen: [0, 0], build: [0, 0], chunks: [0, 0] }, sim: {}, profile: { ...DEFAULT_PROFILE }, active: null, freeze: [], tarzan: 0, intro: {}, retry: [], log: [], pace: "normal", mute: false, speed: 0.9,
 });
 
 function load(): State {
@@ -60,6 +61,8 @@ let state = load();
 const subs = new Set<() => void>();
 
 export const getState = () => state;
+/** Run `f` after every change. Returns a function that stops it. */
+export const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
 export function update(fn: (s: State) => State) {
   state = fn(state);
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* ignore */ }
@@ -101,4 +104,5 @@ export function importState(json: string): boolean {
 }
 export const markFreeze = () => update((s) => ({ ...s, freeze: [...s.freeze.slice(-60), Date.now()] }));
 export const clearActive = () => update((s) => ({ ...s, active: null }));
+export const setSpeed = (speed: number) => update((s) => ({ ...s, speed }));
 export const toggleMute = () => update((s) => ({ ...s, mute: !s.mute }));

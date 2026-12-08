@@ -17,10 +17,14 @@ function germanVoice(): SpeechSynthesisVoice | undefined {
   return de.find((v) => v.localService) ?? de[0] ?? all[0];
 }
 
+/** Speaking rate, set from the learner's settings. */
+let rate = 0.9;
+export const setSpeechRate = (r: number) => { rate = r; };
+
 function utter(text: string): SpeechSynthesisUtterance {
   const u = new SpeechSynthesisUtterance(text.replace(/…/g, " "));
   u.lang = "de-DE";
-  u.rate = 0.9;
+  u.rate = rate;
   const v = germanVoice();
   if (v) u.voice = v;
   return u;

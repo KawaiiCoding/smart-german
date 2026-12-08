@@ -229,6 +229,15 @@ describe("app", () => {
     expect(getState().profile).toMatchObject({ countryEn: "Turkey", country: "der Türkei" });
     expect(document.body.textContent).toContain("Ich komme aus der Türkei");
     expect(document.body.textContent).toContain("Ich heiße Ana.");
+    // appearance, mute and speaking speed
+    fireEvent.click(screen.getByRole("radio", { name: "Dark" }));
+    expect(document.documentElement.getAttribute("data-mantine-color-scheme")).toBe("dark");
+    fireEvent.click(screen.getByRole("radio", { name: "Light" }));
+    expect(document.documentElement.getAttribute("data-mantine-color-scheme")).toBe("light");
+    fireEvent.click(screen.getByRole("switch", { name: /Read German aloud automatically/ }));
+    expect(getState().mute).toBe(true);
+    fireEvent.click(screen.getByRole("radio", { name: "Slow" }));
+    expect(getState().speed).toBe(0.7);
     click(/Today/);
     click(/Start today's lesson/);
     click(/Always in second position/); click(/See the rule/);
