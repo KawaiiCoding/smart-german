@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch OS — 30-Day Einbürgerung Sprint</title>
+<style>
+:root{
+  --bg:#f5f3ec; --card:#fffdf8; --ink:#1c1b19; --mute:#6b675f; --line:#ddd8cc;
+  --nom:#1d5fd0; --akk:#c7361b; --dat:#1f8a4c;
+  --vb:#6d28d9; --te:#0e7490; --ka:#b45309; --mo:#be185d; --lo:#4d7c0f;
+  --gold:#d79a00; --good:#1f8a4c; --bad:#c7361b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141412; --card:#1d1c1a; --ink:#ece9e1; --mute:#a39e93; --line:#35332e;
+    --nom:#74abff; --akk:#ff8d73; --dat:#62d08d;
+    --vb:#b896ff; --te:#55c6de; --ka:#f0aa4d; --mo:#f783b6; --lo:#a5d35d;
+    --gold:#f2c14a; --good:#62d08d; --bad:#ff8d73;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.flag{height:5px;background:linear-gradient(#111 0 33.3%,#d00 33.3% 66.6%,#f5c400 66.6%)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:2px;align-items:center;padding:8px 16px;flex-wrap:wrap}
+nav b{margin-right:auto;letter-spacing:.02em}
+nav a{color:var(--ink);text-decoration:none;padding:4px 9px;border-radius:6px;font-size:14px}
+nav a:hover{background:var(--line)}
+main{max-width:1080px;margin:0 auto;padding:16px}
+header.hero{padding:28px 0 8px}
+header.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+header.hero p{margin:0;color:var(--mute);max-width:74ch}
+section.sheet{margin:32px 0}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline}
+h2 .n{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--mute)}
+h3{font-size:16px;margin:0 0 8px}
+h4{font-size:13px;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.lead{color:var(--mute);margin:0 0 14px;max-width:84ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2>.card{margin:0}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 8px;padding-left:20px}
+li{margin:2px 0}
+small,.s{font-size:13px;color:var(--mute)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.de{font-weight:600;cursor:pointer}
+.de:hover{text-decoration:underline dotted;text-underline-offset:3px}
+.en{color:var(--mute);font-size:.92em}
+.nom{color:var(--nom)}.akk{color:var(--akk)}.dat{color:var(--dat)}
+.vb{color:var(--vb)}.te{color:var(--te)}.ka{color:var(--ka)}.mo{color:var(--mo)}.lo{color:var(--lo)}
+.vb,.te,.ka,.mo,.lo,.nom,.akk,.dat{font-weight:700}
+.tag{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3px 6px;border-radius:4px;
+  border:1px solid currentColor;vertical-align:1px;letter-spacing:.03em}
+
+/* roadmap */
+.budget{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.budget span{border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:13px}
+.budget b{font-family:ui-monospace,Menlo,monospace}
+.week h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.week h3 small{font-weight:400}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+.day{display:grid;grid-template-columns:auto 1fr;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;font-size:14px;line-height:1.35}
+.day input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--good)}
+.day b{display:block}
+.day.done{background:color-mix(in srgb,var(--good) 12%,transparent);border-color:var(--good)}
+.day .dn{font:700 11px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.05em}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 2px}
+.prog i{display:block;height:100%;background:var(--good);width:0}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+table.arch td:nth-child(2),table.arch td:nth-child(4){color:var(--vb);font-weight:700;white-space:nowrap;
+  background:color-mix(in srgb,var(--vb) 10%,transparent)}
+table.arch td:nth-child(1){white-space:nowrap;font-weight:600}
+table.arch td:nth-child(5){color:var(--mute);font-size:13px}
+table.arch th:nth-child(2),table.arch th:nth-child(4){color:var(--vb)}
+table.case td,table.case th{text-align:center}
+table.case td:first-child,table.case th:first-child{text-align:left}
+table.case td{font-weight:600}
+table.case .chg{border-radius:4px;background:color-mix(in srgb,currentColor 14%,transparent);font-weight:800}
+tr.rn td{color:var(--nom)}tr.ra td{color:var(--akk)}tr.rd td{color:var(--dat)}
+.flow{counter-reset:f;list-style:none;padding:0}
+.flow li{counter-increment:f;padding-left:30px;position:relative;margin:6px 0}
+.flow li::before{content:counter(f);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+  background:var(--ink);color:var(--bg);font:700 12px/21px ui-monospace,monospace;text-align:center}
+.split{font-family:ui-monospace,Menlo,monospace;font-size:.95em}
+.split i{font-style:normal;color:var(--mute)}
+
+/* chunk lists */
+.cols2{columns:2;column-gap:24px}
+.cols3{columns:3;column-gap:24px}
+@media (max-width:760px){.cols2,.cols3{columns:1}}
+.item{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}
+.item .k{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700}
+.item .de,.item .en{display:block}
+.grp{break-inside:avoid;margin-bottom:10px}
+.grp ul{list-style:none;padding:0}
+.grp li{padding:4px 0;border-bottom:1px solid var(--line)}
+.grp li .de,.grp li .en{display:block}
+.terms{font-size:14px;line-height:1.7}
+.terms b{font-weight:600}
+.terms span{color:var(--mute)}
+
+/* interview */
+.qa h3{font-size:18px;line-height:1.3;margin-bottom:2px}
+.qa .qn{font:700 12px ui-monospace,Menlo,monospace;color:var(--mute);letter-spacing:.06em}
+.qa .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+@media (max-width:760px){.qa .cols{grid-template-columns:1fr}}
+.qa ul{list-style:none;padding:0}
+.qa li{padding:3px 0;border-bottom:1px solid var(--line)}
+.model{border-left:3px solid var(--gold);padding-left:12px;margin:6px 0}
+.ans{display:none}
+.qa.show .ans{display:block}
+.probe .de{display:block}
+
+/* games */
+button,select{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--ink);
+  border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--line)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.pri:hover{opacity:.85}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+.lego{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.brick{border:2px solid currentColor;border-radius:8px;padding:6px 10px 7px;cursor:pointer;font-weight:700;
+  background:color-mix(in srgb,currentColor 9%,transparent);user-select:none}
+.brick small{display:block;font:600 10px/1.2 ui-monospace,monospace;letter-spacing:.06em;color:inherit;opacity:.75}
+.brick.fixed{cursor:default;color:var(--mute)}
+.brick.p1{color:var(--ink)}
+.out{font-size:20px;font-weight:700;line-height:1.35;margin:6px 0}
+.trans{color:var(--mute);min-height:1.5em}
+.hud{display:flex;gap:16px;flex-wrap:wrap;font:600 14px ui-monospace,Menlo,monospace}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left}
+.prompt{font-size:21px;font-weight:700;line-height:1.3;margin:8px 0 4px;min-height:2.6em}
+.count{font:700 40px/1 ui-monospace,Menlo,monospace}
+.count.zero{color:var(--bad)}
+.fb{min-height:3em;margin-top:10px}
+.fb .good{color:var(--good);font-weight:700}.fb .bad{color:var(--bad);font-weight:700}
+.tarzan{font-size:19px;font-weight:700;font-style:italic;margin:6px 0}
+textarea{width:100%;min-height:84px;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);resize:vertical}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 4px 4px 0;
+  font:600 13px ui-monospace,Menlo,monospace}
+table.dice td,table.dice th{font-size:13px;padding:4px 6px}
+table.dice td:first-child{font:700 14px ui-monospace,monospace}
+
+/* protocol */
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px;border-radius:8px;border:1px solid transparent}
+.steps li.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.steps .t{font:700 13px/1.6 ui-monospace,Menlo,monospace;color:var(--mute)}
+.clock{font:700 34px/1 ui-monospace,Menlo,monospace}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
+.print-only{display:none}
+
+/* ---------- PRINT ---------- */
+@page{size:A4;margin:10mm}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;
+    --nom:#1d5fd0;--akk:#c7361b;--dat:#1f8a4c;--vb:#6d28d9;--te:#0e7490;--ka:#b45309;--mo:#be185d;--lo:#4d7c0f;--gold:#b88400;--good:#1f8a4c}
+  body{font-size:8.4pt;line-height:1.3}
+  nav,.screen-only,button,select,footer,.flag,.prog{display:none!important}
+  .print-only{display:block}
+  .ans{display:block!important}
+  main{max-width:none;padding:0}
+  header.hero{padding:0 0 3pt}
+  header.hero h1{font-size:16pt;margin:0 0 2pt}
+  header.hero p{font-size:8pt;max-width:none}
+  section.sheet{margin:0;break-before:page}
+  section.sheet:first-of-type{break-before:auto}
+  h2{font-size:12.5pt;margin:0 0 2pt;border-bottom:1.5pt solid #000;padding-bottom:1pt}
+  h2 .n{font-size:8pt}
+  h3{font-size:9.5pt;margin:0 0 2pt}
+  h4{font-size:7pt;margin:4pt 0 1pt}
+  .lead{margin:0 0 3pt;max-width:none;font-size:8pt}
+  .card{padding:5pt 7pt;margin:4pt 0;border-radius:4pt;border-color:#999}
+  .card.keep,.qa,.week{break-inside:avoid}
+  .grid2{gap:4pt;grid-template-columns:1fr 1fr}
+  .cols2{columns:2;column-gap:12pt}.cols3{columns:3;column-gap:12pt}
+  p{margin:0 0 2.5pt}
+  ul,ol{margin:0 0 2.5pt;padding-left:11pt}
+  li{margin:0}
+  small,.s,.en,table.arch td:nth-child(5){font-size:7.3pt}
+  th,td{padding:1.5pt 4pt}
+  th{font-size:6.5pt}
+  table.dice td,table.dice th{font-size:7.6pt;padding:1.5pt 3pt}
+  .item{padding:1.5pt 0}
+  .item .k{font-size:7.6pt}
+  .item .de,.item .en{display:inline}
+  .grp{margin-bottom:4pt}
+  .grp li{padding:1pt 0}
+  .grp li .de,.grp li .en{display:inline}
+  .de{cursor:auto}
+  .flow li{padding-left:15pt;margin:2pt 0}
+  .flow li::before{width:11pt;height:11pt;font-size:7pt;line-height:11pt;top:0}
+  .tag{font-size:6.5pt;padding:1pt 3pt}
+  .budget span{font-size:7.3pt;padding:1pt 4pt}
+  .days{grid-template-columns:repeat(4,1fr);gap:3pt}
+  .day{font-size:7.3pt;padding:3pt;gap:3pt;border-color:#999;break-inside:avoid;line-height:1.25}
+  .day input{width:9pt;height:9pt;margin:0}
+  .day .dn{font-size:6.3pt}
+  .terms{font-size:7.6pt;line-height:1.45}
+  .qa h3{font-size:10pt}
+  .qa .cols{gap:0 12pt;grid-template-columns:1fr 1fr}
+  .qa li{padding:1pt 0}
+  .model{padding-left:6pt;margin:2pt 0}
+  .steps li{grid-template-columns:54pt 1fr;padding:1.5pt 0;gap:4pt}
+  .steps .t{font-size:7.6pt}
+  .line{border-bottom:.6pt solid #888;height:14pt}
+  .pq{break-inside:avoid;padding:2pt 0}
+  .key{font-size:7.3pt;color:#222}
+}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<nav>
+  <b>Deutsch OS · 30-Day Sprint</b>
+  <a href="#roadmap">1 · Roadmap</a>
+  <a href="#os">2 · System</a>
+  <a href="#toolkit">3 · Toolkit</a>
+  <a href="#interview">4 · Interview</a>
+  <a href="#games">5 · Games</a>
+  <a href="#protocol">6 · Protocol</a>
+  <button onclick="window.print()">Print</button>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>30 days to a conversation, not a recital</h1>
+  <p>A spoken-German sprint for everyday Berlin and the in-person naturalization conversation at the LEA. The caseworker is not grading articles; they are checking that you understand what you are committing to and can say it in your own words. Everything here is built to be said aloud. <span class="screen-only">Click any <b>bold German sentence</b> to hear it.</span></p>
+</header>
+
+<!-- ================= 1. ROADMAP ================= -->
+<section class="sheet" id="roadmap">
+  <h2><span class="n">01</span> The 30-day roadmap</h2>
+  <p class="lead">90–120 minutes a day, about 55 hours in total. A day counts only if you spoke aloud. Tick it when you did.</p>
+  <div class="card keep">
+    <h3>Daily time budget</h3>
+    <div class="budget">
+      <span><b>5 min</b> Zero-Freeze Protocol (section 6)</span>
+      <span><b>30 min</b> ~45 new word families, each one said in a sentence</span>
+      <span><b>40 min</b> the day's speaking task</span>
+      <span><b>15 min</b> games (section 5)</span>
+      <span><b>10 min</b> record 60 seconds, listen once</span>
+    </div>
+    <p class="s">Word targets: 300 everyday word families per week in weeks 1–3 (900 total) plus the civic terms in week 3; week 4 adds nothing new and only recycles. This file carries the chunks, connectors, scripts and <b id="termCount"></b> civic terms. For the everyday 900, work down a B1 frequency list (the free Goethe-Zertifikat B1 <i>Wortliste</i> works) and skip everything you already use. A word is "known" when you have used it in three different spoken sentences.</p>
+    <div class="screen-only"><div class="prog"><i id="progBar"></i></div><span class="s" id="progTxt"></span></div>
+  </div>
+  <div id="weeks"></div>
+</section>
+
+<!-- ================= 2. OPERATING SYSTEM ================= -->
+<section class="sheet" id="os">
+  <h2><span class="n">02</span> The German Operating System</h2>
+  <p class="lead">Three subsystems do almost all the work in speech: where the verb sits, which case an article takes, and how words are assembled from parts.</p>
+
+  <div class="card keep">
+    <h3>A · Sentence architecture: the verb bracket (<i>Satzklammer</i>)</h3>
+    <div class="scroll">
+    <table class="arch">
+      <tr><th>Position 1<br>one element, your choice</th><th>V2<br>conjugated verb</th><th>Middle field<br>(subject) · <span class="te">Te</span> · <span class="ka">Ka</span> · <span class="mo">Mo</span> · <span class="lo">Lo</span> · objects</th><th>End<br>rest of the verb</th><th>Pattern</th></tr>
+      <tr><td>Ich</td><td>muss</td><td><span class="te">morgen</span> <span class="ka">wegen des Antrags</span> <span class="mo">mit der U-Bahn</span> <span class="lo">zum LEA</span></td><td>fahren.</td><td>modal + infinitive</td></tr>
+      <tr><td><span class="te">Morgen</span></td><td>fahre</td><td>ich <span class="ka">wegen des Antrags</span> <span class="mo">mit der U-Bahn</span> <span class="lo">zum LEA</span>.</td><td>—</td><td>time moved to front → subject hops behind the verb</td></tr>
+      <tr><td>In Deutschland</td><td>hat</td><td>das Volk die Regierung <span class="mo">frei</span></td><td>gewählt.</td><td>Perfekt: haben/sein + participle</td></tr>
+      <tr><td>Der Bundestag</td><td>stimmt</td><td><span class="te">heute</span> über das Gesetz</td><td>ab.</td><td>separable verb: prefix closes the bracket</td></tr>
+      <tr><td>…, weil</td><td>∅ →</td><td>die Gerichte unabhängig</td><td>sind.</td><td>sub-clause (weil, dass, obwohl, wenn): conjugated verb goes last</td></tr>
+      <tr><td>Das bedeutet, dass</td><td>∅ →</td><td>sich alle an die Gesetze</td><td>halten müssen.</td><td>two verbs in a sub-clause: the conjugated one is the very last word</td></tr>
+    </table>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <ul>
+        <li><b>V2:</b> in a statement the conjugated verb is the <i>second element</i>, always. Position 1 holds exactly one element: subject, time, place, or a whole sub-clause (<span class="de" lang="de">Weil ich hier lebe, möchte ich wählen.</span>).</li>
+        <li><b>Bracket:</b> everything else that is verbal (infinitive, participle, separable prefix) goes to the very end. Listeners wait for it; so can you.</li>
+        <li><b>Verb first</b> only for yes/no questions and commands: <span class="de" lang="de">Haben Sie die Frage verstanden?</span></li>
+      </ul>
+      <ul>
+        <li><b>TeKaMoLo</b> is the default order of the middle: <span class="te">when</span> → <span class="ka">why</span> → <span class="mo">how</span> → <span class="lo">where</span>. It is a default, not a law; whatever you want to stress goes to position 1.</li>
+        <li><b>Sub-clause trigger words:</b> weil, dass, obwohl, wenn, ob, damit. Hear one, park the verb at the end.</li>
+        <li><b>Speaking hack:</b> say position 1, say the verb, and you have bought the whole middle field as thinking time. If a sub-clause collapses mid-air, stop and restart with a main clause. Nobody minds.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card keep">
+      <h3>B · The spoken case matrix</h3>
+      <table class="case">
+        <tr><th></th><th>masc.</th><th>neut.</th><th>fem.</th><th>plural</th></tr>
+        <tr class="rn"><td>Nominativ · subject</td><td>der / ein</td><td>das / ein</td><td>die / eine</td><td>die</td></tr>
+        <tr class="ra"><td>Akkusativ · direct object</td><td><span class="chg">den / einen</span></td><td>das / ein</td><td>die / eine</td><td>die</td></tr>
+        <tr class="rd"><td>Dativ · recipient, location</td><td><span class="chg">dem / einem</span></td><td><span class="chg">dem / einem</span></td><td><span class="chg">der / einer</span></td><td><span class="chg">den + -n</span></td></tr>
+      </table>
+      <p class="s" style="margin-top:6px">Shaded = the only cells that differ from Nominativ. Akkusativ changes <b>one</b> thing (der → den). Dativ: <b>-m, -m, -r, -n</b>, and plural nouns add -n (<span class="de dat" lang="de">mit den Nachbarn</span>). <i>mein, kein, Ihr</i> take the same endings as <i>ein</i>.</p>
+      <p class="s"><span class="nom">ich du er sie wir Sie</span> → <span class="akk">mich dich ihn sie uns Sie</span> → <span class="dat">mir dir ihm ihr uns Ihnen</span></p>
+      <h4>Decision order (first match wins)</h4>
+      <ol class="flow">
+        <li><b>Preposition present? It decides.</b><br>
+          <span class="akk">Akk only:</span> für, um, durch, ohne, gegen, bis<br>
+          <span class="dat">Dat only:</span> aus, bei, mit, nach, seit, von, zu, gegenüber<br>
+          Two-way (in, an, auf, über, unter, vor, hinter, neben, zwischen): <span class="akk">destination → Akk</span> (<span class="de" lang="de">Ich gehe ins Amt</span>), <span class="dat">location → Dat</span> (<span class="de" lang="de">Ich bin im Amt</span>).</li>
+        <li><b>Dative verb?</b> <span class="dat">helfen, danken, gefallen, gehören, antworten, zustimmen, widersprechen</span> → Dat (<span class="de" lang="de">Da stimme ich Ihnen zu.</span>).</li>
+        <li><b>Otherwise:</b> doer = <span class="nom">Nom</span>, thing acted on = <span class="akk">Akk</span>, receiver = <span class="dat">Dat</span> (<span class="de" lang="de">Ich gebe der Sachbearbeiterin den Antrag</span>).</li>
+      </ol>
+      <p class="s">Fusions you will hear constantly: im, am, zum, zur, vom, beim, ins. Genitive after <i>wegen</i> is optional in speech (<i>wegen dem Termin</i> is fine). A wrong gender costs zero comprehension; keep talking.</p>
+    </div>
+
+    <div class="card keep">
+      <h3>C · Prefix &amp; compound decoding</h3>
+      <h4>Separable · stressed · prefix flies to the end · participle with -ge-</h4>
+      <p><b>an-</b> on / at / start: anrufen, anfangen, anmelden, annehmen · <b>aus-</b> out / off / to completion: ausfüllen, ausführen, ausschließen · <b>ein-</b> into: einreichen, einbürgern, einziehen, sich einsetzen · <b>ab-</b> off / away: abgeben, absagen, abwählen, abstimmen · <b>mit-</b> along: mitbringen, mitbestimmen</p>
+      <h4>Inseparable · unstressed · never splits · no -ge-</h4>
+      <p><b>ver-</b> change, away, or gone wrong: verlängern, verpassen, verbieten, verletzen, verfolgen · <b>be-</b> aims the verb at an object: Antrag → beantragen, schließen → beschließen, bestimmen, sich bekennen · <b>er-</b> result reached: erhalten, erklären, erinnern, erlauben · <b>ent-</b> away / un-: entscheiden, entschuldigen, entrechten</p>
+      <h4>um- is both</h4>
+      <p>Separable = change: <span class="de" lang="de">Ich ziehe um</span> (move house), umsteigen, ummelden. Inseparable = around: umarmen, umgehen (circumvent). Test: stress on the prefix → it separates. <span class="de" lang="de">Ich habe abgestimmt</span> vs. <span class="de" lang="de">Der Bundestag hat das beschlossen</span>.</p>
+      <h4>Civic compounds: read from the right</h4>
+      <p class="s">The last part is the thing itself and sets the gender; everything before it only describes. -s- and -en- between parts are glue. Endings -ung, -heit, -keit, -schaft are always <i>die</i>.</p>
+      <p><span class="split">Mensch<i>·en·</i><b>würde</b></span> — Mensch human + Würde dignity = <b>die</b> human dignity</p>
+      <p><span class="split">Recht<i>·s·</i><b>staat</b></span> — Recht law + Staat state = <b>der</b> state bound by law</p>
+      <p><span class="split">Gewalt<i>·en·</i><b>teilung</b></span> — Gewalten powers + teilen divide = <b>die</b> separation of powers</p>
+      <p><span class="split">Meinung<i>·s·</i><b>freiheit</b></span> — Meinung opinion + frei free = <b>die</b> freedom of expression</p>
+      <p><span class="split">Existenz·<b>recht</b></span> — Existenz existence + Recht right = <b>das</b> right to exist</p>
+      <p><span class="split">ver·antwort·<b>ung</b></span> — Antwort answer → verantworten answer for = <b>die</b> responsibility (literally answer-ability)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. TOOLKIT ================= -->
+<section class="sheet" id="toolkit">
+  <h2><span class="n">03</span> Anti-freeze toolkit: chunks, connectors, scripts</h2>
+  <p class="lead">Store the verb, its preposition and its case as one unit. Retrieval beats computation when you are mid-sentence.</p>
+
+  <div class="card">
+    <h3>20 power verbs + preposition <span class="tag akk">AKK</span> <span class="tag dat">DAT</span></h3>
+    <div class="cols2" id="verbList"></div>
+  </div>
+
+  <div class="card">
+    <h3>15 connectors &amp; thinking-time fillers — sorted by what they do to the verb</h3>
+    <div class="cols2">
+      <div class="grp"><h4>Position 1 → verb comes next</h4>
+        <div class="item"><span class="k">deshalb</span> <span class="en">that's why</span> <span class="de" lang="de">Ich arbeite hier, deshalb möchte ich auch hier wählen.</span></div>
+        <div class="item"><span class="k">trotzdem</span> <span class="en">still, nevertheless</span> <span class="de" lang="de">Die Bürokratie nervt. Trotzdem lebe ich gern hier.</span></div>
+        <div class="item"><span class="k">allerdings</span> <span class="en">however, mind you</span> <span class="de" lang="de">Man darf fast alles sagen, allerdings gibt es Grenzen.</span></div>
+        <div class="item"><span class="k">außerdem</span> <span class="en">besides</span> <span class="de" lang="de">Außerdem teile ich die Werte des Grundgesetzes.</span></div>
+        <div class="item"><span class="k">eigentlich</span> <span class="en">actually (softens)</span> <span class="de" lang="de">Eigentlich ist das ganz einfach.</span></div>
+        <div class="item"><span class="k">meiner Meinung nach</span> <span class="en">in my opinion</span> <span class="de" lang="de">Meiner Meinung nach ist das der wichtigste Artikel.</span></div>
+      </div>
+      <div class="grp"><h4>Verb goes to the end</h4>
+        <div class="item"><span class="k">weil</span> <span class="en">because</span> <span class="de" lang="de">Das ist mir wichtig, weil ich hier zu Hause bin.</span></div>
+        <div class="item"><span class="k">obwohl</span> <span class="en">although</span> <span class="de" lang="de">Obwohl ich Steuern zahle, darf ich nicht wählen.</span></div>
+        <div class="item"><span class="k">das bedeutet, dass …</span> <span class="en">that means that … (the explainer's best friend)</span> <span class="de" lang="de">Das bedeutet, dass niemand über dem Gesetz steht.</span></div>
+      </div>
+      <div class="grp"><h4>Two-part frames</h4>
+        <div class="item"><span class="k">zwar … aber</span> <span class="en">admittedly … but</span> <span class="de" lang="de">Die Mehrheit entscheidet zwar, aber Minderheiten haben Rechte.</span></div>
+        <div class="item"><span class="k">einerseits … andererseits</span> <span class="en">on one hand … on the other</span> <span class="de" lang="de">Einerseits gibt es Meinungsfreiheit, andererseits muss man die Würde anderer achten.</span></div>
+      </div>
+      <div class="grp"><h4>Thinking-time fillers: legal ways to buy three seconds</h4>
+        <div class="item"><span class="k">Also, …</span> <span class="en">so, well (the universal starter)</span> <span class="de" lang="de">Also, für mich bedeutet das vor allem …</span></div>
+        <div class="item"><span class="k">Gute Frage.</span> <span class="en">signals thought, not panic</span> <span class="de" lang="de">Gute Frage. Lassen Sie mich kurz überlegen.</span></div>
+        <div class="item"><span class="k">Wie soll ich sagen …</span> <span class="en">how shall I put it</span> <span class="de" lang="de">Das ist, wie soll ich sagen, eine Frage des Respekts.</span></div>
+        <div class="item"><span class="k">zum Beispiel</span> <span class="en">for example (examples prove you understood)</span> <span class="de" lang="de">Zum Beispiel darf ich die Regierung offen kritisieren.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Everyday Berlin scripts — templates, swap the nouns</h3>
+    <div class="cols2">
+      <div class="grp"><h4>Bürgeramt / LEA</h4><ul>
+        <li><span class="de" lang="de">Guten Tag, ich habe um zehn Uhr einen Termin zur Einbürgerung.</span> <span class="en">Hello, I have a 10 o'clock naturalization appointment.</span></li>
+        <li><span class="de" lang="de">Welche Unterlagen fehlen noch?</span> <span class="en">Which documents are still missing?</span></li>
+        <li><span class="de" lang="de">Wie lange dauert die Bearbeitung ungefähr?</span> <span class="en">Roughly how long does processing take?</span></li>
+        <li><span class="de" lang="de">Könnten Sie die Frage bitte wiederholen?</span> <span class="en">Could you repeat the question, please?</span></li>
+        <li><span class="de" lang="de">Meinen Sie damit, dass …?</span> <span class="en">Do you mean that …? (checks the question and buys time)</span></li>
+        <li><span class="de" lang="de">Können Sie mir das bitte schriftlich geben?</span> <span class="en">Can I have that in writing, please?</span></li>
+      </ul></div>
+      <div class="grp"><h4>Neighbors</h4><ul>
+        <li><span class="de" lang="de">Na, alles gut bei Ihnen?</span> <span class="en">So, everything all right with you?</span></li>
+        <li><span class="de" lang="de">Könnten Sie vielleicht ein Paket für mich annehmen?</span> <span class="en">Could you possibly take in a parcel for me?</span></li>
+        <li><span class="de" lang="de">Ich will mich eigentlich nicht beschweren, aber es ist nachts ziemlich laut.</span> <span class="en">I don't really want to complain, but it's quite loud at night.</span></li>
+        <li><span class="de" lang="de">Wir feiern am Samstag ein bisschen. Sagen Sie Bescheid, wenn es zu laut wird.</span> <span class="en">We're having a small party on Saturday. Tell us if it gets too loud.</span></li>
+      </ul></div>
+      <div class="grp"><h4>Colleagues</h4><ul>
+        <li><span class="de" lang="de">Hast du kurz Zeit? Ich habe eine Frage zu dem Projekt.</span> <span class="en">Got a minute? I have a question about the project.</span></li>
+        <li><span class="de" lang="de">Das schaffe ich leider nicht bis Freitag. Ginge auch Montag?</span> <span class="en">I won't manage that by Friday, I'm afraid. Would Monday work?</span></li>
+        <li><span class="de" lang="de">Da bin ich anderer Meinung, und zwar aus folgendem Grund: …</span> <span class="en">I see that differently, for the following reason: …</span></li>
+        <li><span class="de" lang="de">Ich bin mir nicht sicher, ob ich das richtig verstanden habe.</span> <span class="en">I'm not sure I understood that correctly.</span></li>
+        <li><span class="de" lang="de">Schönen Feierabend!</span> <span class="en">Enjoy your evening off!</span></li>
+      </ul></div>
+      <div class="grp"><h4>Doctor</h4><ul>
+        <li><span class="de" lang="de">Ich habe seit drei Tagen Halsschmerzen und Fieber.</span> <span class="en">I've had a sore throat and fever for three days.</span></li>
+        <li><span class="de" lang="de">Ich brauche eine Krankschreibung für meinen Arbeitgeber.</span> <span class="en">I need a sick note for my employer.</span></li>
+        <li><span class="de" lang="de">Wie oft soll ich das Medikament nehmen?</span> <span class="en">How often should I take the medication?</span></li>
+        <li><span class="de" lang="de">Ich möchte den Termin gern verschieben. Haben Sie nächste Woche etwas frei?</span> <span class="en">I'd like to move the appointment. Is anything free next week?</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. INTERVIEW ================= -->
+<section class="sheet" id="interview">
+  <h2><span class="n">04</span> The in-person conversation (<i>Einbürgerungsgespräch</i>)</h2>
+  <p class="lead">There is no official question catalogue for this conversation and caseworkers differ, so treat these eight as training ground, not a leak. They cover what the law asks you to commit to (§ 10 StAG: the free democratic basic order and Germany's special historical responsibility, in particular for protecting Jewish life) plus the personal questions that reveal your real level. The model answers show one possible structure. Take the structure and the vocabulary, then build your own sentences: a recited paragraph falls apart at the first follow-up.</p>
+  <div class="card keep">
+    <h3>The answer shape that survives follow-ups</h3>
+    <p><b>1 · Claim</b> in one short sentence → <b>2 · "Das bedeutet, dass …"</b> in plain words → <b>3 · "Zum Beispiel …"</b> from everyday life → <b>4 · "Das ist mir wichtig, weil …"</b>. Four moves, twenty seconds. An everyday example is the strongest proof that you understood rather than memorized.</p>
+  </div>
+  <div id="qaList"></div>
+  <div class="card">
+    <h3>Civic term bank — the rest of the vocabulary, by theme</h3>
+    <p class="s">Together with the eight question cards this makes <b id="termCount2"></b> civic terms. Say each one in a sentence of your own.</p>
+    <div id="termBank"></div>
+  </div>
+</section>
+
+<!-- ================= 5. GAMES ================= -->
+<section class="sheet" id="games">
+  <h2><span class="n">05</span> Micro-games</h2>
+  <p class="lead">Each one takes under two minutes. Say every answer aloud; reading silently does not count.</p>
+
+  <!-- GAME 1 -->
+  <div class="card keep">
+    <h3>Game 1 · Sentence-Bracket Lego Builder</h3>
+    <p class="s">Every combination is grammatical: 6⁷ = 279,936 sentences, half of them absurd. The two <span class="vb">purple</span> bricks are the bracket; watch them stay put while the middle changes.</p>
+    <div class="screen-only">
+      <div class="lego" id="lego"></div>
+      <div class="out de" lang="de" id="legoOut"></div>
+      <div class="trans" id="legoTrans"></div>
+      <div class="btns">
+        <button class="pri" id="legoRoll">Randomize</button>
+        <button id="legoTr">Translate</button>
+        <button id="legoSay">Say it</button>
+        <span class="s">Click a brick to swap only that slot.</span>
+      </div>
+    </div>
+    <h4>Paper mode: roll one die per column, read across, speak</h4>
+    <div class="scroll"><table class="dice" id="diceTable"></table></div>
+    <p class="s" style="margin-top:4px">Assembly: Starter + V2 + <b>ich</b> (+ <b>mich</b> if the chunk has one) + Te + Ka + Mo + Lo + chunk + end verb. With <b>habe</b>, use the participle in brackets.</p>
+  </div>
+
+  <!-- GAME 2 -->
+  <div class="card keep">
+    <h3>Game 2 · Live Caseworker Simulator (15-second oral blitz)</h3>
+    <div class="screen-only">
+      <p class="s">A question appears. Start talking within three seconds and keep going until the clock hits zero. Then compare, and rate yourself honestly: the only thing scored is whether you kept talking.</p>
+      <div class="btns">
+        <select id="simMode" aria-label="Question pool">
+          <option value="all">All questions</option>
+          <option value="main">Core 8 only</option>
+          <option value="probe">Follow-up probes only</option>
+        </select>
+        <label class="s"><input type="checkbox" id="simVoice"> Read the question aloud</label>
+      </div>
+      <div class="hud"><span id="simN">Asked 0</span><span id="simFlow">Flowed 0</span><span id="simStreak">Streak 0</span></div>
+      <div class="bar"><i id="simBar"></i></div>
+      <div class="s" id="simTag">&nbsp;</div>
+      <div class="prompt de" lang="de" id="simQ">Bereit? Die Sachbearbeiterin wartet.</div>
+      <div class="count" id="simCount">15</div>
+      <div class="btns">
+        <button class="pri" id="simNext">Next question</button>
+        <button id="simHint">Vocabulary hints</button>
+        <button id="simModel">Model answer</button>
+        <button id="simOk" disabled>I kept talking</button>
+        <button id="simNo" disabled>I froze</button>
+      </div>
+      <div class="fb" id="simFb"></div>
+    </div>
+    <div class="print-only">
+      <p class="s">Paper mode: a partner reads any question or follow-up from section 4 in random order and counts 15 seconds on a phone. No partner: cut the questions into strips, draw one, start a timer. You pass a round when you are still talking at second 15.</p>
+    </div>
+  </div>
+
+  <!-- GAME 3 -->
+  <div class="card">
+    <h3>Game 3 · Tarzan-to-B1 Upgrade Challenge</h3>
+    <div class="screen-only">
+      <p class="s">The thought is fine; the packaging is not. Rebuild it in natural German using at least two connectors, then compare with the model.</p>
+      <div class="tarzan" id="g3t"></div>
+      <div id="g3use"></div>
+      <textarea id="g3in" lang="de" placeholder="Say it aloud first. Then type it here if you want the connector check…"></textarea>
+      <div class="btns">
+        <button class="pri" id="g3check">Check connectors</button>
+        <button id="g3hint">Hint</button>
+        <button id="g3model">Model answer</button>
+        <button id="g3next">Next thought</button>
+      </div>
+      <div class="fb" id="g3fb"></div>
+    </div>
+    <div class="print-only">
+      <p class="s">Paper mode: say your upgrade aloud with the two connectors given, then write it down. Model answers follow below; cover them.</p>
+      <div id="g3paper"></div>
+      <h4>Model answers</h4>
+      <div class="key" id="g3key"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. PROTOCOL ================= -->
+<section class="sheet" id="protocol">
+  <h2><span class="n">06</span> Zero-Freeze Protocol — 5 minutes, every day</h2>
+  <p class="lead">Overthinking is a latency problem. The fix is to make speaking start before analysis does, daily, at low stakes, so that it is a habit by the time the stakes are real.</p>
+  <div class="grid2">
+    <div class="card keep">
+      <div class="screen-only" style="display:flex;gap:14px;align-items:center;margin-bottom:8px">
+        <span class="clock" id="clock">5:00</span>
+        <button class="pri" id="pGo">Start 5 minutes</button>
+        <button id="pStop">Reset</button>
+      </div>
+      <ol class="steps" id="steps">
+        <li><span class="t">0:00–1:00</span><span><b>Shadow.</b> Play one model answer and speak along with it, twice, at full speed. No translating; this is mouth mechanics.</span></li>
+        <li><span class="t">1:00–2:00</span><span><b>Lego.</b> Roll one Game 1 sentence, say it, then swap one slot three times without pausing.</span></li>
+        <li><span class="t">2:00–3:30</span><span><b>Monologue.</b> 90 seconds non-stop about today or about one civic concept. You may not stop. Missing word? Say <span class="de" lang="de">Dings</span>, describe it, move on.</span></li>
+        <li><span class="t">3:30–4:30</span><span><b>Cold probe.</b> One simulator question, answered on the spot with claim → das bedeutet, dass → zum Beispiel.</span></li>
+        <li><span class="t">4:30–5:00</span><span><b>Deploy.</b> Pick one sentence you will say to a real person in Berlin today. Say it three times. Then actually say it.</span></li>
+      </ol>
+    </div>
+    <div class="card keep">
+      <h3>Rules of engagement</h3>
+      <ul>
+        <li><b>Three-second rule.</b> Start talking within three seconds. Open with a filler (<span class="de" lang="de">Also …</span>, <span class="de" lang="de">Gute Frage.</span>) and decide the rest on the way.</li>
+        <li><b>Think in German pictures, not English sentences.</b> Go from the idea straight to a chunk you own. If no chunk fits, say something simpler that is true. Translation is where the freeze lives.</li>
+        <li><b>Verb second, then improvise.</b> It is the one rule worth protecting in real time.</li>
+        <li><b>Forgot the gender? Pick one and keep going.</b> Or go plural: plural is always <i>die</i>. Nobody has ever been refused a passport over <i>der Grundgesetz</i>.</li>
+        <li><b>No mid-sentence repairs.</b> Finish the sentence, then fix it once if you must. Correcting while speaking is what the freeze is made of.</li>
+        <li><b>Short sentences are a strength.</b> Three clear main clauses beat one sub-clause you cannot land.</li>
+      </ul>
+      <h4>Rescue lines when the word or the question is gone</h4>
+      <p><span class="de" lang="de">Mir fällt das Wort gerade nicht ein, ich erkläre es anders.</span> · <span class="de" lang="de">Könnten Sie die Frage bitte anders formulieren?</span> · <span class="de" lang="de">Ich meine damit, dass …</span> · <span class="de" lang="de">Moment, ich fange noch einmal an.</span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="screen-only">Single file, no dependencies. Audio uses your browser's built-in German voice, if it has one. Progress is stored in this browser only.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+const pairs = s => s.split("|").map(x => x.split("="));
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+
+/* ---------- speech ---------- */
+function say(text){
+  if(!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g," "));
+  u.lang = "de-DE"; u.rate = 0.92;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
+  if(v) u.voice = v;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest(".de");
+  if(el && !el.closest("button")) say(el.textContent);
+});
+
+/* ---------- 1. roadmap ---------- */
+const WEEKS = [
+ {t:"Week 1 · Install the operating system", s:"Days 1–7 · word order, brackets, spoken cases · +300 glue words & chunks", d:[
+  ["V2 and the bracket","Build 20 sentences aloud with the Lego Builder. Say each one twice, the second time faster."],
+  ["Position-1 swaps","Take 10 sentences about your day and say each three ways: subject first, time first, place first."],
+  ["Modal and Perfekt brackets","Narrate yesterday in 10 Perfekt sentences, then tomorrow in 10 with muss / will / kann."],
+  ["Sub-clauses","15 true sentences about your life with weil, 10 with dass, 5 with obwohl. Verb last, every time."],
+  ["Cases in the mouth","Describe your flat and your commute: wo? (Dativ) and wohin? (Akkusativ). Drill den / dem / der with 10 prepositions."],
+  ["Power verbs 1–10","One true sentence per verb about your own life. Record them, listen once."],
+  ["Power verbs 11–20 + baseline","Same again, then record a 2-minute voice memo \"Über mich\". Keep it; you will compare on day 14 and 27."]]},
+ {t:"Week 2 · Conversation islands", s:"Days 8–14 · everyday Berlin · +300 words · connectors", d:[
+  ["Island: me and my work","A 60-second introduction, three takes. Each take must use one new connector."],
+  ["Island: neighbors and small talk","Run the neighbor scripts aloud, then improvise five stairwell conversations. Connectors: deshalb, trotzdem."],
+  ["Island: appointments and phone calls","Book, move and cancel a Termin aloud. Spell your name, say dates and times without pausing."],
+  ["Island: doctor and pharmacy","Describe three symptoms with seit. Connectors: zwar … aber, allerdings."],
+  ["Island: work","Disagree politely five times. Connectors: meiner Meinung nach, einerseits … andererseits."],
+  ["Island: Berlin daily life","BVG, shopping, complaining with style. Play all Tarzan upgrades aloud."],
+  ["Checkpoint","Record 3 minutes: \"Mein Alltag in Berlin\" (question 8). Compare with day 7 and note three things that improved."]]},
+ {t:"Week 3 · Civic concepts in your own words", s:"Days 15–21 · +300 words · the civic term bank", d:[
+  ["Q1 · Grundordnung","Learn the vocabulary, then explain democracy and Rechtsstaat three times, each time with a different example."],
+  ["Q2 · Artikel 1","Menschenwürde and equality. Give three everyday examples of what it forbids and what it protects."],
+  ["Q3 · Gewaltenteilung","Explain the three powers aloud while drawing them. Then explain why, without the drawing."],
+  ["Q4 · Meinungsfreiheit","Five things you may say, five you may not, each with weil."],
+  ["Q5 · Historical responsibility","Say the facts, then what \"Nie wieder\" means to you personally. Answer all follow-up probes aloud."],
+  ["Q6 · Equality and diversity","Answer every probe with an example from your own life or workplace."],
+  ["Q7 · Your reasons + review","Your motivation in 45 seconds, then all six concepts in 30 seconds each, no notes."]]},
+ {t:"Week 4 · Stress test", s:"Days 22–30 · no new words · unscripted follow-ups", d:[
+  ["Simulator: core 8","Two full rounds, core questions only. Record round two."],
+  ["Simulator: follow-ups","Probes only, 20 in a row. Never look at a model before you have answered."],
+  ["Explain it to a child","Every concept in two simple sentences plus one everyday example. Simplicity proves understanding."],
+  ["Interruptions","A partner or tandem interrupts you mid-answer with \"Warum?\" and \"Was heißt das?\". Use the rescue lines."],
+  ["Weak spots","Your three worst questions, five different answers each. Different words every time."],
+  ["Full mock interview","15 minutes, standing, formal Sie, recorded. All eight questions with probes in random order."],
+  ["Review and repeat","Listen to the recording. Fix your top three errors only. Run a second mock."],
+  ["Light day","Small talk, questions 7 and 8, and logistics vocabulary: documents, ID, appointment letter."],
+  ["Dress rehearsal","One full mock in the morning, then stop. Nothing new today. Sleep."]]}
+];
+(function(){
+  const done = new Set(store.get("sprint.days", []));
+  let n = 0, h = "";
+  WEEKS.forEach(w => {
+    h += `<div class="card week"><h3>${w.t} <small class="s">${w.s}</small></h3><div class="days">`;
+    w.d.forEach(d => { n++; h += `<label class="day${done.has(n)?" done":""}"><input type="checkbox" data-d="${n}"${done.has(n)?" checked":""}><span><span class="dn">DAY ${n}</span><b>${d[0]}</b>${d[1]}</span></label>`; });
+    h += "</div></div>";
+  });
+  $("weeks").innerHTML = h;
+  const draw = () => { $("progBar").style.width = (done.size/30*100) + "%"; $("progTxt").textContent = `${done.size}/30 days spoken`; };
+  $("weeks").addEventListener("change", e => {
+    const d = +e.target.dataset.d; if(!d) return;
+    e.target.checked ? done.add(d) : done.delete(d);
+    e.target.closest(".day").classList.toggle("done", e.target.checked);
+    store.set("sprint.days", [...done]); draw();
+  });
+  draw();
+})();
+
+/* ---------- 3. power verbs ---------- */
+const VERBS = [
+ ["sich bekennen","zu","Dat","Ich bekenne mich zum Grundgesetz.","I commit to the Basic Law."],
+ ["verstoßen","gegen","Akk","Volksverhetzung verstößt gegen das Gesetz.","Incitement to hatred is against the law."],
+ ["schützen","vor","Dat","Das Grundgesetz schützt jeden Menschen vor dem Missbrauch staatlicher Macht.","The Basic Law protects everyone from the abuse of state power."],
+ ["sich einsetzen","für","Akk","Ich setze mich für den Schutz von Minderheiten ein.","I stand up for the protection of minorities."],
+ ["sich halten","an","Akk","Alle müssen sich an die Gesetze halten, auch die Regierung.","Everyone has to obey the law, including the government."],
+ ["verantwortlich sein","für","Akk","Deutschland ist für den Holocaust verantwortlich.","Germany is responsible for the Holocaust."],
+ ["sich erinnern","an","Akk","Wir erinnern uns an die Opfer des Nationalsozialismus.","We remember the victims of National Socialism."],
+ ["gehören","zu","Dat","Jüdisches Leben gehört zu Deutschland.","Jewish life is part of Germany."],
+ ["kämpfen","gegen","Akk","Wir müssen gegen den Antisemitismus kämpfen.","We have to fight antisemitism."],
+ ["bestehen","aus","Dat","Der Bundestag besteht aus gewählten Abgeordneten.","The Bundestag consists of elected members."],
+ ["teilnehmen","an","Dat","Ich möchte endlich an der Bundestagswahl teilnehmen.","I finally want to take part in the federal election."],
+ ["abhängen","von","Dat","Das hängt vom Einzelfall ab.","That depends on the individual case."],
+ ["warten","auf","Akk","Ich warte seit Monaten auf meinen Termin.","I've been waiting for my appointment for months."],
+ ["sich kümmern","um","Akk","Ich kümmere mich morgen um den Papierkram.","I'll take care of the paperwork tomorrow."],
+ ["sich entscheiden","für","Akk","Ich habe mich bewusst für den deutschen Pass entschieden.","I made a conscious decision for the German passport."],
+ ["sich interessieren","für","Akk","Ich interessiere mich für den deutschen Föderalismus. Wirklich.","I'm interested in German federalism. Really."],
+ ["sich freuen","auf","Akk","Ich freue mich auf den Tag der Einbürgerung.","I'm looking forward to naturalization day."],
+ ["nachdenken","über","Akk","Darüber habe ich lange nachgedacht.","I've thought about that for a long time."],
+ ["sprechen","mit","Dat","Ich spreche jeden Tag mit meinen Kollegen Deutsch.","I speak German with my colleagues every day."],
+ ["sich beschweren","über","Akk","Ich beschwere mich selten über den Lärm. Ich bin ja kein Berliner.","I rarely complain about the noise. I'm not a Berliner, after all."]
+];
+$("verbList").innerHTML = VERBS.map(o =>
+  `<div class="item"><span class="k">${o[0]} <span class="${o[2]==="Akk"?"akk":"dat"}">${o[1]} + ${o[2]}</span></span> <span class="de" lang="de">${o[3]}</span> <span class="en">${o[4]}</span></div>`).join("");
+
+/* ---------- 4. interview ---------- */
+const QA = [
+ {q:"Was bedeutet für Sie die freiheitlich-demokratische Grundordnung?", g:"Democracy, free elections, rule of law, human dignity", civic:1,
+  v:"die freiheitlich-demokratische Grundordnung=free democratic basic order|das Grundgesetz=Basic Law|die Verfassung=constitution|die Demokratie=democracy|freie und geheime Wahlen=free and secret elections|der Rechtsstaat=state under the rule of law|die Grundrechte=basic rights|das Volk=the people|das Parlament=parliament|die Regierung abwählen=vote the government out|die Mehrheit=majority|die Minderheit=minority|die Opposition=opposition|unabhängige Gerichte=independent courts|die Macht=power|die Diktatur=dictatorship",
+  b:["Für mich bedeutet das vor allem drei Dinge: …","Das Volk wählt …, und man kann die Regierung auch wieder abwählen.","Rechtsstaat bedeutet, dass …","Niemand steht über dem Gesetz, auch nicht …","Das ist mir wichtig, weil …"],
+  m:"Für mich bedeutet das vor allem drei Dinge. Erstens: Die Würde jedes Menschen ist geschützt. Zweitens: Deutschland ist eine Demokratie. Das Volk wählt das Parlament in freien und geheimen Wahlen, und man kann eine Regierung auch wieder abwählen. Drittens: Deutschland ist ein Rechtsstaat. Das bedeutet, dass sich alle an die Gesetze halten müssen, auch die Regierung, und dass unabhängige Gerichte das kontrollieren.",
+  p:[["Was ist für Sie der Unterschied zwischen einer Demokratie und einer Diktatur?","In einer Demokratie kann ich die Regierung kritisieren und abwählen. In einer Diktatur entscheidet eine Person oder eine Partei alles, und wer widerspricht, bekommt Probleme."],
+     ["Was heißt Rechtsstaat? Können Sie ein Beispiel geben?","Ja. Wenn eine Behörde einen Fehler macht, kann ich vor Gericht gehen, und das Gericht entscheidet unabhängig. Auch der Staat muss sich an die Gesetze halten."],
+     ["Darf die Mehrheit in einer Demokratie alles entscheiden?","Nein. Die Mehrheit entscheidet zwar viel, aber die Grundrechte gelten auch für Minderheiten. Die Menschenwürde kann man nicht abschaffen, auch nicht mit einer Mehrheit."]]},
+ {q:"Was steht in Artikel 1 des Grundgesetzes und was heißt das im Alltag?", g:"Human dignity, equality, protection from discrimination", civic:1,
+  v:"die Würde des Menschen=human dignity|unantastbar=inviolable|achten=to respect|schützen=to protect|die staatliche Gewalt=state authority|die Gleichheit=equality|gleich vor dem Gesetz=equal before the law|die Diskriminierung=discrimination|jemanden benachteiligen=to disadvantage someone|die Herkunft=origin|die Hautfarbe=skin colour|das Geschlecht=gender|die Behinderung=disability|die Folter=torture|der Wert=worth, value|gleich behandeln=to treat equally",
+  b:["In Artikel 1 steht: Die Würde des Menschen ist unantastbar.","Das heißt für mich: Jeder Mensch hat den gleichen Wert, egal …","Der Staat muss die Würde achten und schützen.","Im Alltag bedeutet das zum Beispiel, dass …","Niemand darf wegen … schlechter behandelt werden."],
+  m:"In Artikel 1 steht: Die Würde des Menschen ist unantastbar. Das heißt für mich: Jeder Mensch hat den gleichen Wert, egal, woher er kommt, was er glaubt oder wie viel Geld er hat. Der Staat muss diese Würde achten und schützen. Im Alltag bedeutet das zum Beispiel, dass niemand wegen seiner Herkunft, seiner Religion oder seines Geschlechts schlechter behandelt werden darf: bei der Arbeit, bei der Wohnungssuche oder auf dem Amt.",
+  p:[["Gilt die Menschenwürde auch für Menschen, die eine Straftat begangen haben?","Ja, sie gilt für alle Menschen ohne Ausnahme. Auch ein Straftäter darf nicht gefoltert oder erniedrigt werden. Er bekommt eine Strafe, aber er bleibt ein Mensch mit Rechten."],
+     ["Warum steht dieser Satz ganz am Anfang des Grundgesetzes?","Wegen der deutschen Geschichte. Im Nationalsozialismus hat der Staat Millionen Menschen entrechtet und ermordet. Deshalb steht die Menschenwürde heute an erster Stelle. Der Staat ist für die Menschen da, nicht umgekehrt."],
+     ["Haben Sie selbst schon einmal Diskriminierung erlebt oder beobachtet? Wie haben Sie reagiert?","(Eigene Antwort.) Zum Beispiel: Ein Kollege hat einmal einen Witz über Ausländer gemacht. Ich habe ihm ruhig gesagt, dass ich das nicht in Ordnung finde."]]},
+ {q:"Wie funktioniert die Gewaltenteilung in Deutschland?", g:"Legislative, executive, judiciary; why nobody holds all the power", civic:1,
+  v:"die Gewaltenteilung=separation of powers|die Legislative / die Gesetzgebung=legislature|die Exekutive / die ausführende Gewalt=executive|die Judikative / die Rechtsprechung=judiciary|der Bundestag=federal parliament|der Bundesrat=chamber of the federal states|die Bundesregierung=federal government|der Bundeskanzler / die Bundeskanzlerin=chancellor|die Abgeordneten=members of parliament|die Verwaltung=administration|die Polizei=police|das Gericht=court|das Bundesverfassungsgericht=Federal Constitutional Court|Gesetze beschließen=to pass laws|Gesetze ausführen=to implement laws|kontrollieren=to check, to control|unabhängig=independent|der Machtmissbrauch=abuse of power",
+  b:["Die Macht des Staates ist auf drei Bereiche verteilt: …","Der Bundestag beschließt …, die Regierung führt … aus, die Gerichte kontrollieren …","Die drei kontrollieren sich gegenseitig.","Der Grund dafür ist, dass …","So kann keine Person und keine Partei allein …"],
+  m:"Die Macht des Staates ist auf drei Bereiche verteilt. Das Parlament, also der Bundestag, beschließt die Gesetze. Das ist die Legislative. Die Regierung und die Verwaltung führen die Gesetze aus. Das ist die Exekutive. Und unabhängige Gerichte kontrollieren, ob alles rechtmäßig ist. Das ist die Judikative. Die drei kontrollieren sich gegenseitig. Deshalb kann keine Person und keine Partei allein alles bestimmen.",
+  p:[["Warum ist es wichtig, dass die Gerichte unabhängig sind?","Weil ein Richter ohne Druck von der Regierung entscheiden muss. Sonst könnte die Regierung machen, was sie will, und die Bürger hätten keinen Schutz."],
+     ["Wer wählt den Bundeskanzler?","Der Bundestag wählt den Bundeskanzler, nicht das Volk direkt. Das Volk wählt die Abgeordneten des Bundestages."],
+     ["Was macht das Bundesverfassungsgericht?","Es prüft, ob Gesetze und Entscheidungen des Staates zum Grundgesetz passen. Wenn ein Gesetz gegen das Grundgesetz verstößt, kann das Gericht es stoppen. Es sitzt in Karlsruhe."]]},
+ {q:"Wo liegen die Grenzen der Meinungsfreiheit in Deutschland?", g:"Free speech versus incitement, hate, calls to violence, banned symbols", civic:1,
+  v:"die Meinungsfreiheit=freedom of expression|die Pressefreiheit=freedom of the press|seine Meinung äußern=to express one's opinion|kritisieren=to criticize|die Grenze=limit|die Volksverhetzung=incitement to hatred|die Beleidigung=insult (a criminal offence)|der Hass=hatred|die Hetze=hate speech, agitation|zu Gewalt aufrufen=to call for violence|den Holocaust leugnen=to deny the Holocaust|verfassungswidrige Symbole=unconstitutional symbols|das Hakenkreuz=swastika|strafbar=punishable|die Rechte anderer=the rights of others|die Zensur=censorship|friedlich=peaceful",
+  b:["Grundsätzlich darf jeder …","Allerdings gibt es Grenzen: …","Die Freiheit endet dort, wo …","Strafbar ist zum Beispiel …","Der Unterschied zwischen Kritik und Hass ist: …"],
+  m:"In Deutschland darf jeder seine Meinung frei sagen, auch wenn sie der Regierung nicht gefällt. Ich darf zum Beispiel die Politik offen kritisieren. Allerdings gibt es Grenzen: Die Meinungsfreiheit endet dort, wo die Würde und die Rechte anderer Menschen verletzt werden. Volksverhetzung, also Hass gegen eine Gruppe von Menschen, ist strafbar. Man darf auch nicht zu Gewalt aufrufen, den Holocaust leugnen oder Symbole wie das Hakenkreuz zeigen.",
+  p:[["Darf man in Deutschland die Regierung öffentlich kritisieren?","Ja, natürlich. Das ist sogar wichtig für eine Demokratie. Man darf kritisieren und demonstrieren, solange es friedlich bleibt."],
+     ["Was ist der Unterschied zwischen Kritik und Volksverhetzung?","Kritik richtet sich gegen eine Meinung, eine Entscheidung oder eine Politik. Volksverhetzung richtet sich gegen Menschen, zum Beispiel wegen ihrer Religion oder Herkunft, und ruft zu Hass oder Gewalt auf."],
+     ["Warum ist es in Deutschland verboten, den Holocaust zu leugnen?","Weil der Holocaust eine historische Tatsache ist. Wer ihn leugnet, verletzt die Würde der Opfer und ihrer Familien. Wegen seiner Geschichte ist Deutschland hier besonders streng."],
+     ["Gelten diese Regeln auch im Internet?","Ja. Im Internet gelten dieselben Gesetze. Ein Hasskommentar in sozialen Medien kann genauso strafbar sein."]]},
+ {q:"Warum hat Deutschland eine besondere historische Verantwortung gegenüber jüdischem Leben und dem Staat Israel?", g:"National Socialism, the Holocaust, \"Nie wieder\", protecting Jewish life, Israel's right to exist versus peaceful criticism", civic:1,
+  v:"der Nationalsozialismus=National Socialism|der Holocaust / die Shoa=the Holocaust|der Zweite Weltkrieg=Second World War|verfolgen=to persecute|ermorden=to murder|sechs Millionen Jüdinnen und Juden=six million Jews|die Opfer=victims|das Konzentrationslager=concentration camp|das Verbrechen=crime|der Antisemitismus=antisemitism|das jüdische Leben=Jewish life|die Synagoge=synagogue|die historische Verantwortung=historical responsibility|die Schuld=guilt|die Erinnerung=remembrance|Nie wieder=never again|das Existenzrecht Israels=Israel's right to exist|anerkennen=to recognize|die Gedenkstätte=memorial site|der Stolperstein=“stumbling stone” memorial plaque|friedliches Zusammenleben=peaceful coexistence",
+  b:["Der Grund liegt in der deutschen Geschichte: …","Deshalb hat Deutschland bis heute die Verantwortung, …","„Nie wieder“ bedeutet für mich, dass …","Man muss unterscheiden zwischen … und …","Wenn ich die deutsche Staatsangehörigkeit annehme, …"],
+  m:"Der Grund liegt in der deutschen Geschichte. Zwischen 1933 und 1945 haben die Nationalsozialisten in Deutschland eine Diktatur errichtet. Sie haben etwa sechs Millionen Jüdinnen und Juden in Europa verfolgt und ermordet. Das ist der Holocaust, die Shoa. Deshalb hat Deutschland bis heute eine besondere Verantwortung: Jüdisches Leben muss hier sicher sein, und Antisemitismus darf keinen Platz haben. „Nie wieder“ bedeutet für mich, dass so etwas nie wieder passieren darf. Dazu gehört auch, dass Deutschland das Existenzrecht Israels anerkennt. Die Politik einer Regierung darf man friedlich kritisieren, aber Hass gegen Juden ist keine Kritik, sondern Antisemitismus.",
+  p:[["Sie sind nicht in Deutschland geboren. Warum betrifft diese Verantwortung auch Sie?","Es geht nicht um persönliche Schuld, sondern um Verantwortung für die Zukunft. Wenn ich die deutsche Staatsangehörigkeit annehme, gehöre ich zu diesem Land, mit seiner Geschichte. Deshalb ist es auch meine Aufgabe, etwas gegen Antisemitismus und Rassismus zu tun."],
+     ["Was würden Sie tun, wenn jemand in Ihrer Nähe einen antisemitischen Spruch macht?","Ich würde nicht schweigen. Ich würde ruhig sagen, dass ich das nicht akzeptiere. Wenn jemand bedroht wird, würde ich Hilfe holen oder die Polizei rufen."],
+     ["Darf man die Politik der israelischen Regierung kritisieren?","Ja. Friedliche Kritik an einer Regierung ist von der Meinungsfreiheit geschützt, das gilt für jede Regierung. Nicht in Ordnung ist es, Juden allgemein dafür verantwortlich zu machen, zu Gewalt aufzurufen oder Israel das Existenzrecht abzusprechen."],
+     ["Was bedeutet „Existenzrecht Israels“ in Ihren eigenen Worten?","Es bedeutet, dass der Staat Israel ein Recht hat zu existieren und dass die Menschen dort in Sicherheit leben können. Nach dem Holocaust ist das für Deutschland besonders wichtig."],
+     ["Wie erinnert man in Berlin an die Opfer?","Es gibt zum Beispiel das Holocaust-Mahnmal in der Nähe des Brandenburger Tors und die Stolpersteine vor vielen Häusern. Sie erinnern an Menschen, die dort gewohnt haben und ermordet wurden."]]},
+ {q:"Wie stehen Sie zur Gleichberechtigung von Mann und Frau sowie zu religiöser Vielfalt und LGBTQ+-Rechten?", g:"Equal rights before the law, religious freedom, mutual respect", civic:1,
+  v:"die Gleichberechtigung=equal rights|gleichberechtigt=having equal rights|die Religionsfreiheit=freedom of religion|die religiöse Vielfalt=religious diversity|der Glaube=faith|die sexuelle Orientierung=sexual orientation|gleichgeschlechtliche Paare=same-sex couples|die Ehe für alle=marriage equality|heiraten=to marry|die Toleranz=tolerance|der gegenseitige Respekt=mutual respect|selbst entscheiden=to decide for oneself|selbstverständlich=a matter of course|die Lebensweise=way of life|die Erziehung=upbringing|jemanden zwingen=to force someone|die Zwangsheirat=forced marriage",
+  b:["Für mich ist das selbstverständlich, weil …","Vor dem Gesetz sind alle Menschen gleich.","Jeder darf selbst entscheiden, …","Ich muss nicht …, aber ich respektiere …","In meinem Alltag sehe ich das zum Beispiel bei …"],
+  m:"Für mich ist das selbstverständlich. Männer und Frauen haben in Deutschland die gleichen Rechte, das steht in Artikel 3 des Grundgesetzes. Eine Frau entscheidet selbst über ihren Beruf, ihr Geld und ihre Beziehung. Außerdem gilt die Religionsfreiheit: Jeder darf seine Religion leben oder auch keine Religion haben. Und jeder Mensch darf lieben, wen er möchte. Auch gleichgeschlechtliche Paare dürfen heiraten. Ich muss nicht jede Lebensweise teilen, aber ich respektiere sie, und ich erwarte denselben Respekt für mich.",
+  p:[["Wie wäre es für Sie, wenn Ihre Vorgesetzte eine Frau ist?","Das ist ganz normal. Für mich zählt die Kompetenz, nicht das Geschlecht."],
+     ["Was gilt, wenn religiöse Regeln und deutsche Gesetze sich widersprechen?","Dann gilt das Gesetz. Jeder darf seinen Glauben frei leben, aber das Grundgesetz und die Gesetze stehen über religiösen Regeln."],
+     ["Wie würden Sie reagieren, wenn Ihr Kind homosexuell wäre?","Es bleibt mein Kind, und ich würde es unterstützen. Jeder Mensch darf selbst entscheiden, wen er liebt."],
+     ["Darf ein Mann seiner Frau verbieten zu arbeiten?","Nein. Jede erwachsene Person entscheidet selbst über ihr Leben. Niemand darf einem anderen Menschen verbieten zu arbeiten oder zu studieren."]]},
+ {q:"Warum möchten Sie die deutsche Staatsangehörigkeit annehmen?", g:"Life in Berlin, work, participation, voting, long-term commitment", civic:1,
+  v:"die Staatsangehörigkeit annehmen=to take on citizenship|die Einbürgerung=naturalization|sich zu Hause fühlen=to feel at home|der Lebensmittelpunkt=centre of one's life|dauerhaft=permanently|die Zukunft=future|das Wahlrecht=right to vote|mitbestimmen=to have a say|Steuern zahlen=to pay taxes|sich engagieren=to get involved|dazugehören=to belong|Rechte und Pflichten=rights and duties|die Werte teilen=to share the values|eine bewusste Entscheidung=a conscious decision|die Mehrstaatigkeit=multiple citizenship",
+  b:["Ich lebe seit … Jahren in Berlin und arbeite als …","Mein Lebensmittelpunkt ist hier: …","Ich zahle zwar Steuern, aber ich darf nicht wählen.","Ich möchte nicht nur hier wohnen, sondern auch dazugehören.","Für mich ist das eine bewusste Entscheidung für …"],
+  m:"Ich lebe seit … Jahren in Berlin, ich arbeite hier, und mein Lebensmittelpunkt ist hier. Ich fühle mich in Deutschland zu Hause. Bis jetzt zahle ich zwar Steuern, aber ich darf nicht wählen. Ich möchte mitbestimmen, weil die Politik auch mein Leben betrifft. Außerdem teile ich die Werte des Grundgesetzes. Für mich ist die Einbürgerung deshalb eine bewusste Entscheidung für dieses Land, mit allen Rechten und Pflichten.",
+  p:[["Was ändert sich für Sie konkret mit dem deutschen Pass?","Vor allem darf ich dann wählen. Außerdem habe ich mehr Sicherheit, weil ich dauerhaft bleiben kann, und ich kann in der ganzen EU frei leben und arbeiten."],
+     ["Welche Pflichten hat man als deutscher Staatsbürger?","Man muss sich an die Gesetze halten und Steuern zahlen, und Kinder müssen zur Schule gehen. Wählen ist zwar keine Pflicht, aber ich finde, man sollte es trotzdem tun."],
+     ["Was gefällt Ihnen an Deutschland nicht so gut?","Ehrlich gesagt: die Bürokratie. Vieles dauert lange und ist kompliziert. Trotzdem schätze ich, dass die Regeln für alle gleich sind."],
+     ["Möchten Sie Ihre bisherige Staatsangehörigkeit behalten?","(Eigene Antwort.) Zum Beispiel: Ja, ich möchte sie behalten, weil meine Familie dort lebt. Seit 2024 ist das in Deutschland erlaubt."]]},
+ {q:"Wie sieht Ihr Alltag hier in Berlin aus?", g:"Warm-up small talk; this is where your natural level shows", civic:0,
+  v:"der Alltag=everyday life|normalerweise=normally|meistens=mostly|aufstehen=to get up|zur Arbeit fahren=to commute to work|die Kollegen=colleagues|der Feierabend=end of the working day|einkaufen=to shop|der Kiez=neighbourhood (Berlin)|die Nachbarn=neighbours|sich treffen mit=to meet up with|in meiner Freizeit=in my free time|am Wochenende=at the weekend|der Verein=club, association|unterwegs sein=to be out and about",
+  b:["Normalerweise stehe ich um … auf und …","Ich arbeite als … bei …","Nach der Arbeit … meistens …","Am Wochenende treffe ich mich mit … oder …","An Berlin gefällt mir, dass …"],
+  m:"Normalerweise stehe ich um sieben Uhr auf und fahre mit der U-Bahn zur Arbeit. Ich arbeite als … in einer Firma in …. Mit meinen Kollegen spreche ich meistens Deutsch. Nach dem Feierabend gehe ich einkaufen oder mache Sport. Am Wochenende treffe ich mich mit Freunden, oder ich bin in meinem Kiez unterwegs. Mir gefällt, dass in Berlin immer etwas los ist. Allerdings könnte die S-Bahn pünktlicher sein.",
+  p:[["Wie sind Sie heute hierhergekommen?","Mit der U-Bahn. Ich bin extra früher losgefahren, weil ich nicht zu spät kommen wollte."],
+     ["Mit wem sprechen Sie im Alltag Deutsch?","Mit meinen Kollegen, mit meinen Nachbarn und natürlich beim Einkaufen oder beim Arzt."],
+     ["Was haben Sie am letzten Wochenende gemacht?","Am Samstag war ich auf dem Markt und habe für Freunde gekocht. Am Sonntag bin ich im Park spazieren gegangen, weil das Wetter schön war."],
+     ["Wo haben Sie Deutsch gelernt?","Zuerst in einem Sprachkurs, später vor allem bei der Arbeit und im Alltag. Ich lerne immer noch jeden Tag neue Wörter."]]}
+];
+$("qaList").innerHTML = QA.map((o,i) => `
+  <div class="card qa" data-i="${i}">
+    <div class="qn">QUESTION ${i+1} · ${o.g}</div>
+    <h3 class="de" lang="de">${o.q}</h3>
+    <div class="cols">
+      <div><h4>Vocabulary you need</h4><div class="terms">${pairs(o.v).map(p => `<b lang="de">${p[0]}</b> <span>${p[1]}</span>`).join(" · ")}</div></div>
+      <div><h4>Building blocks — finish them your way</h4><ul>${o.b.map(b => `<li><span class="de" lang="de">${b}</span></li>`).join("")}</ul></div>
+    </div>
+    <h4>Likely follow-up probes</h4>
+    <ul>${o.p.map(p => `<li class="probe"><span class="de" lang="de">${p[0]}</span><span class="ans en" lang="de">→ ${p[1]}</span></li>`).join("")}</ul>
+    <div class="ans"><h4>One model answer (structure to steal, not text to recite)</h4><div class="model"><span class="de" lang="de">${o.m}</span></div></div>
+    <div class="btns screen-only"><button data-toggle>Show model answers</button><span class="s">Answer aloud first.</span></div>
+  </div>`).join("");
+$("qaList").addEventListener("click", e => {
+  const b = e.target.closest("[data-toggle]"); if(!b) return;
+  const on = b.closest(".qa").classList.toggle("show");
+  b.textContent = on ? "Hide model answers" : "Show model answers";
+});
+
+const BANK = [
+ ["State and institutions","der Bundespräsident=federal president|das Bundesland=federal state|der Föderalismus=federalism|die Bundesrepublik=federal republic|der Sozialstaat=welfare state|die Kommune=municipality|das Abgeordnetenhaus=Berlin's state parliament|der Senat=Berlin's state government|der Regierende Bürgermeister=Berlin's governing mayor|die Partei=party|die Koalition=coalition|die Wahl=election|die Stimme=vote|der Wahlkampf=election campaign|die Fünf-Prozent-Hürde=five-percent threshold|die Europäische Union=European Union"],
+ ["Rights and duties","die Versammlungsfreiheit=freedom of assembly|demonstrieren=to demonstrate|die Glaubensfreiheit=freedom of belief|die Berufsfreiheit=freedom to choose one's occupation|das Asylrecht=right of asylum|die Freizügigkeit=freedom of movement|das Eigentum=property|die Privatsphäre=privacy|der Datenschutz=data protection|die Schulpflicht=compulsory schooling|die Gewerkschaft=trade union|das Streikrecht=right to strike|das Ehrenamt=voluntary work|die Zivilcourage=civil courage"],
+ ["Law and order","das Gesetz=law|die Straftat=criminal offence|die Strafe=punishment|der Richter / die Richterin=judge|der Anwalt / die Anwältin=lawyer|die Anzeige=report to the police|das Urteil=verdict|verurteilen=to convict|unschuldig=innocent|die Gewalt=violence|das Gewaltmonopol=the state's monopoly on force|die Selbstjustiz=vigilante justice|der Extremismus=extremism|der Rassismus=racism|die Verfassungstreue=loyalty to the constitution|der Angriffskrieg=war of aggression|rechtmäßig=lawful"],
+ ["History and remembrance","die Weimarer Republik=Weimar Republic|die Machtübernahme=seizure of power (1933)|die Novemberpogrome=November pogroms (1938)|die Deportation=deportation|der Völkermord=genocide|die Zwangsarbeit=forced labour|die Sinti und Roma=Sinti and Roma|der Widerstand=resistance|die Befreiung=liberation (8 May 1945)|die Überlebenden=survivors|die Zeitzeugen=eyewitnesses|das Mahnmal=memorial|das Gedenken=commemoration|der Holocaust-Gedenktag=Holocaust Remembrance Day (27 January)|die Staatsräson=reason of state|die Teilung=division of Germany|die DDR=East Germany|der Mauerfall=fall of the Wall (1989)|die Wiedervereinigung=reunification|der Tag der Deutschen Einheit=German Unity Day (3 October)"],
+ ["The naturalization process","der Einbürgerungsantrag=naturalization application|die Einbürgerungsurkunde=naturalization certificate|das feierliche Bekenntnis=solemn declaration|die Loyalitätserklärung=declaration of loyalty|der Aufenthaltstitel=residence permit|der Lebensunterhalt=livelihood|der Einbürgerungstest=naturalization test|das Sprachzertifikat=language certificate|der Sachbearbeiter / die Sachbearbeiterin=caseworker|der Nachweis=proof|die Urkunde=certificate|die Unterschrift=signature|der Bescheid=official decision letter|die Bearbeitungszeit=processing time"]
+];
+$("termBank").innerHTML = BANK.map(g => `<h4>${g[0]}</h4><div class="terms">${pairs(g[1]).map(p => `<b lang="de" class="de">${p[0]}</b> <span>${p[1]}</span>`).join(" · ")}</div>`).join("");
+(function(){
+  const set = new Set();
+  QA.filter(o => o.civic).forEach(o => pairs(o.v).forEach(p => set.add(p[0])));
+  BANK.forEach(g => pairs(g[1]).forEach(p => set.add(p[0])));
+  $("termCount").textContent = set.size; $("termCount2").textContent = set.size;
+})();
+
+/* ---------- Game 1: Lego ---------- */
+const L = {
+  start:[["Leider","Unfortunately,"],["Ehrlich gesagt","Honestly,"],["Laut meiner Sachbearbeiterin","According to my caseworker,"],["Natürlich","Of course,"],["Zum Glück","Luckily,"],["Trotzdem","Nevertheless,"]],
+  open:[["muss","I have to","inf"],["will","I want to","inf"],["kann","I can","inf"],["darf","I'm allowed to","inf"],["werde","I will","inf"],["habe","I","part"]],
+  te:[["heute","today"],["ausgerechnet heute","today of all days"],["jeden Montag","every Monday"],["um sieben Uhr morgens","at seven in the morning"],["den ganzen Vormittag","all morning"],["schon wieder","yet again"]],
+  ka:[["wegen der Bürokratie","because of the bureaucracy"],["aus Prinzip","on principle"],["wegen eines fehlenden Formulars","because of a missing form"],["aus Überzeugung","out of conviction"],["dank meines Nachbarn","thanks to my neighbor"],["wegen der BVG","because of Berlin public transport"]],
+  mo:[["geduldig","patiently"],["mit einem Lächeln","with a smile"],["ohne Kaffee","without coffee"],["höflich, aber bestimmt","politely but firmly"],["in dreifacher Ausfertigung","in triplicate"],["völlig entspannt","completely relaxed"]],
+  lo:[["im Bürgeramt","at the Bürgeramt"],["in der U8","on the U8"],["im Treppenhaus","in the stairwell"],["im Wartezimmer","in the waiting room"],["im Büro","at the office"],["vor dem Späti","outside the corner shop"]],
+  chunk:[
+    {r:0,o:"auf meinen Termin",inf:"warten",part:"gewartet",en:"wait for my appointment",past:"waited for my appointment"},
+    {r:1,o:"um meinen Antrag",inf:"kümmern",part:"gekümmert",en:"take care of my application",past:"took care of my application"},
+    {r:0,o:"an der Bundestagswahl",inf:"teilnehmen",part:"teilgenommen",en:"take part in the federal election",past:"took part in the federal election"},
+    {r:1,o:"zum Grundgesetz",inf:"bekennen",part:"bekannt",en:"commit to the Basic Law",past:"committed to the Basic Law"},
+    {r:1,o:"für die Meinungsfreiheit",inf:"einsetzen",part:"eingesetzt",en:"stand up for freedom of expression",past:"stood up for freedom of expression"},
+    {r:0,o:"über die Gewaltenteilung",inf:"nachdenken",part:"nachgedacht",en:"think about the separation of powers",past:"thought about the separation of powers"}
+  ]
+};
+const SLOT_KEYS = ["start","open","te","ka","mo","lo","chunk"];
+const LABEL = {te:"TE · when",ka:"KA · why",mo:"MO · how",lo:"LO · where"};
+const st = {};
+function legoRender(){
+  const o = L.open[st.open], c = L.chunk[st.chunk], endV = o[2]==="part" ? c.part : c.inf;
+  const brick = (key,label,cl,text) => `<span class="brick ${cl}" data-k="${key}"><small>${label}</small>${text}</span>`;
+  let h = brick("start","POS 1","p1",L.start[st.start][0]) + brick("open","V2","vb",o[0]) +
+          `<span class="brick fixed"><small>SUBJECT</small>ich${c.r?" mich":""}</span>`;
+  ["te","ka","mo","lo"].forEach(k => h += brick(k, LABEL[k], k, L[k][st[k]][0]));
+  h += brick("chunk","CHUNK","p1",c.o) + brick("chunk","END","vb",endV);
+  $("lego").innerHTML = h;
+  $("legoOut").textContent = `${L.start[st.start][0]} ${o[0]} ich ${c.r?"mich ":""}${L.te[st.te][0]} ${L.ka[st.ka][0]} ${L.mo[st.mo][0]} ${L.lo[st.lo][0]} ${c.o} ${endV}.`;
+  $("legoTrans").dataset.t = `${L.start[st.start][1]} ${o[1]} ${o[2]==="part"?c.past:c.en} ${L.mo[st.mo][1]} ${L.lo[st.lo][1]} ${L.te[st.te][1]}, ${L.ka[st.ka][1]}.`;
+  $("legoTrans").textContent = "";
+}
+function legoRoll(){ SLOT_KEYS.forEach(k => st[k] = Math.floor(Math.random()*6)); legoRender(); }
+$("legoRoll").onclick = legoRoll;
+$("legoTr").onclick = () => $("legoTrans").textContent = $("legoTrans").dataset.t;
+$("legoSay").onclick = () => say($("legoOut").textContent);
+$("lego").onclick = e => { const b = e.target.closest("[data-k]"); if(!b) return; const k=b.dataset.k; st[k]=(st[k]+1)%6; legoRender(); };
+legoRoll();
+(function(){
+  let h = "<tr><th>Die</th><th>Starter</th><th class='vb'>V2 + ich</th><th class='te'>Te · when</th><th class='ka'>Ka · why</th><th class='mo'>Mo · how</th><th class='lo'>Lo · where</th><th>Chunk → <span class='vb'>end verb</span></th></tr>";
+  for(let i=0;i<6;i++){
+    const c = L.chunk[i];
+    h += `<tr><td>${i+1}</td><td>${L.start[i][0]}</td><td class="vb">${L.open[i][0]} ich</td><td>${L.te[i][0]}</td><td>${L.ka[i][0]}</td><td>${L.mo[i][0]}</td><td>${L.lo[i][0]}</td><td>${c.r?"(mich) ":""}${c.o} <span class="vb">${c.inf}</span> <small>(${c.part})</small></td></tr>`;
+  }
+  $("diceTable").innerHTML = h;
+})();
+
+/* ---------- Game 2: caseworker simulator ---------- */
+const SIM = [];
+QA.forEach((o,i) => {
+  SIM.push({kind:"main", n:i, q:o.q, m:o.m});
+  o.p.forEach(p => SIM.push({kind:"probe", n:i, q:p[0], m:p[1]}));
+});
+const LIMIT = 15000;
+const sim = {queue:[], cur:null, t0:0, raf:0, asked:0, flow:0, streak:0, rated:true};
+function simPool(){ const m = $("simMode").value; return SIM.filter(x => m==="all" || x.kind===m); }
+function simRate(on){ $("simOk").disabled = $("simNo").disabled = !on; }
+function simNext(){
+  if(!sim.queue.length) sim.queue = shuffle(simPool());
+  const x = sim.cur = sim.queue.pop();
+  sim.asked++; sim.rated = false;
+  $("simN").textContent = "Asked " + sim.asked;
+  $("simTag").textContent = (x.kind==="main" ? "Core question " : "Follow-up to question ") + (x.n+1);
+  $("simQ").textContent = x.q;
+  $("simFb").innerHTML = ""; $("simCount").classList.remove("zero");
+  simRate(false);
+  if($("simVoice").checked) say(x.q);
+  sim.t0 = performance.now();
+  cancelAnimationFrame(sim.raf);
+  (function tick(){
+    const left = Math.max(0, LIMIT-(performance.now()-sim.t0));
+    $("simBar").style.transform = `scaleX(${left/LIMIT})`;
+    $("simCount").textContent = Math.ceil(left/1000);
+    if(left<=0){ $("simCount").classList.add("zero"); simRate(true);
+      if(!$("simFb").innerHTML) $("simFb").innerHTML = "Time. Were you still talking? Rate yourself, then compare with the model."; return; }
+    sim.raf = requestAnimationFrame(tick);
+  })();
+}
+$("simNext").onclick = simNext;
+$("simMode").onchange = () => { sim.queue = []; };
+$("simHint").onclick = () => {
+  if(!sim.cur) return;
+  const o = QA[sim.cur.n];
+  $("simFb").innerHTML = '<span class="s">Key vocabulary: </span>' + pairs(o.v).slice(0,10).map(p => `<span class="chip" title="${p[1]}">${p[0]}</span>`).join("") +
+    `<br><span class="s">Opener: </span><span class="de" lang="de">${o.b[0]}</span>`;
+};
+$("simModel").onclick = () => {
+  if(!sim.cur) return;
+  $("simFb").innerHTML = `<div class="model"><span class="de" lang="de">${sim.cur.m}</span><br><span class="s">One version of many. Compare the structure, not the wording. Click it to hear it.</span></div>`;
+};
+function simScore(ok){
+  if(sim.rated || !sim.cur) return;
+  sim.rated = true; simRate(false);
+  if(ok){ sim.flow++; sim.streak++; } else sim.streak = 0;
+  $("simFlow").textContent = "Flowed " + sim.flow;
+  $("simStreak").textContent = "Streak " + sim.streak;
+  const msg = ok
+    ? (sim.streak===3 ? "Three in a row. The caseworker has stopped taking notes." : sim.streak===5 ? "Five in a row. You are now doing the interview, not surviving it." : sim.streak>=8 ? "Unverschämt flüssig." : "Good. Imperfect and fluent is the target.")
+    : "Noted. Run the same question again right now with a filler first: „Gute Frage. Also, …“";
+  $("simFb").innerHTML = `<span class="${ok?"good":"bad"}">${msg}</span>`;
+  if(!ok) sim.queue.unshift(sim.cur);
+}
+$("simOk").onclick = () => simScore(true);
+$("simNo").onclick = () => simScore(false);
+
+/* ---------- Game 3: Tarzan ---------- */
+const TARZAN = [
+ {t:"Appointment impossible. Website broken. Me angry. But I try again.", use:["eigentlich","trotzdem"],
+  h:["Open with Eigentlich wollte ich … to show the plan that failed. trotzdem takes position 1, so the verb follows it.","Eigentlich wollte ich …, aber … funktioniert … nicht. Das ärgert mich, trotzdem versuche ich … ."],
+  m:"Eigentlich wollte ich online einen Termin buchen, aber die Website funktioniert mal wieder nicht. Das ärgert mich, trotzdem versuche ich es morgen noch einmal."},
+ {t:"Democracy good. People vote. Bad government go away.", use:["weil","das bedeutet, dass"],
+  h:["After weil and dass the conjugated verb goes last. abwählen = to vote out.","Demokratie ist mir wichtig, weil … entscheidet. Das bedeutet, dass wir … abwählen können, wenn … ."],
+  m:"Demokratie ist mir wichtig, weil das Volk selbst entscheidet. Das bedeutet, dass wir eine Regierung auch wieder abwählen können, wenn sie schlechte Arbeit macht."},
+ {t:"Neighbor loud. Night. Me no sleep. Please stop.", use:["eigentlich","allerdings"],
+  h:["Soften first, then state the problem. Könnten Sie … bitte …? is the polite request frame.","Ich will mich eigentlich nicht beschweren, allerdings ist es … so laut, dass ich … . Könnten Sie … ?"],
+  m:"Ich will mich eigentlich nicht beschweren, allerdings ist es nachts oft so laut, dass ich nicht schlafen kann. Könnten Sie ab 22 Uhr bitte etwas leiser sein?"},
+ {t:"Free speech yes. Hate no. Nazi symbols forbidden.", use:["zwar … aber","deshalb"],
+  h:["zwar sits in the middle of clause one, aber opens clause two. strafbar = punishable.","Man darf zwar … sagen, aber … sind verboten. Deshalb sind zum Beispiel … strafbar."],
+  m:"Man darf in Deutschland zwar fast alles sagen, aber Hass und Hetze gegen Menschen sind verboten. Deshalb sind zum Beispiel Nazi-Symbole strafbar."},
+ {t:"Boss, too much work. Friday impossible. Monday okay?", use:["deshalb","allerdings"],
+  h:["schaffen = to manage. Offer the alternative with Ich könnte … and close with wäre das in Ordnung?","Ich habe im Moment …, deshalb schaffe ich … . Ich könnte es allerdings … – wäre das … ?"],
+  m:"Ich habe im Moment ziemlich viel zu tun, deshalb schaffe ich das leider nicht bis Freitag. Ich könnte es allerdings bis Montag fertig machen – wäre das in Ordnung?"},
+ {t:"Nazis killed Jews. Germany responsible. Never again.", use:["deshalb","das bedeutet, dass"],
+  h:["State the fact in Perfekt (haben … ermordet), then the consequence, then what it means today.","Die Nationalsozialisten haben … ermordet. Deshalb hat Deutschland … . Das bedeutet, dass wir … schützen und … nicht akzeptieren."],
+  m:"Die Nationalsozialisten haben sechs Millionen Jüdinnen und Juden ermordet. Deshalb hat Deutschland heute eine besondere Verantwortung. Das bedeutet, dass wir jüdisches Leben schützen und Antisemitismus nicht akzeptieren."},
+ {t:"Berlin dirty, expensive, people rude. But I love it.", use:["zwar … aber","trotzdem"],
+  h:["Concede everything with zwar, then turn. sich zu Hause fühlen = to feel at home.","Berlin ist zwar … und …, aber ich fühle mich … trotzdem … ."],
+  m:"Berlin ist zwar dreckig und teuer, und die Leute sind nicht gerade freundlich, aber ich fühle mich hier trotzdem zu Hause."},
+ {t:"I pay tax. I cannot vote. Unfair. Want passport.", use:["zwar … aber","deshalb"],
+  h:["seit Jahren + present tense. annehmen and mitbestimmen go to the end after möchte.","Ich zahle hier zwar seit …, aber ich darf … . Deshalb möchte ich … annehmen und … ."],
+  m:"Ich zahle hier zwar seit Jahren Steuern, aber ich darf nicht wählen. Deshalb möchte ich die deutsche Staatsangehörigkeit annehmen und mitbestimmen."},
+ {t:"Man, woman same. Religion free. But law first.", use:["außerdem","allerdings"],
+  h:["Three short main clauses. außerdem and allerdings take position 1, verb straight after.","Männer und Frauen haben … . Außerdem darf jeder … . Allerdings stehen … über … ."],
+  m:"Männer und Frauen haben die gleichen Rechte. Außerdem darf jeder seine Religion frei leben. Allerdings stehen die Gesetze über religiösen Regeln."}
+];
+const CONNECTORS = ["eigentlich","allerdings","trotzdem","deshalb","deswegen","zwar","aber","weil","obwohl","außerdem","einerseits","andererseits","ehrlich gesagt","nämlich","zum beispiel","meiner meinung nach","dass","denn","also"];
+let g3i = 0, g3h = 0;
+function g3show(){
+  const o = TARZAN[g3i]; g3h = 0;
+  $("g3t").textContent = "“" + o.t + "”";
+  $("g3use").innerHTML = '<span class="s">Suggested: </span>' + o.use.map(u => `<span class="chip">${u}</span>`).join("");
+  $("g3in").value = ""; $("g3fb").innerHTML = "";
+}
+$("g3check").onclick = () => {
+  const raw = $("g3in").value.trim();
+  if(!raw){ $("g3fb").innerHTML = "Nothing typed. If you said it aloud instead: good, that was the point. Open the model answer and compare."; return; }
+  const txt = " " + raw.toLowerCase().replace(/[.,;:!?–—\-"„“()]/g," ").replace(/\s+/g," ") + " ";
+  const found = CONNECTORS.filter(c => txt.includes(" "+c+" "));
+  const words = raw.split(/\s+/).length;
+  let msg;
+  if(found.length>=2) msg = `<span class="good">${found.length} connectors detected:</span> ${found.join(", ")}. Tarzan has left the building. Say it aloud twice, then compare with the model.`;
+  else if(found.length===1) msg = `<span class="bad">One connector</span> (${found[0]}). Add a second one; try <b>${TARZAN[g3i].use.join("</b> or <b>")}</b>.`;
+  else msg = `<span class="bad">No connectors found.</span> Still Tarzan, just in German. Glue the clauses with <b>${TARZAN[g3i].use.join("</b> and <b>")}</b>.`;
+  if(words<10) msg += " Also: stretch it to at least ten words.";
+  $("g3fb").innerHTML = msg + '<br><span class="s">This checks connectors only, not grammar. The model answer is your reference.</span>';
+};
+$("g3hint").onclick = () => {
+  const o = TARZAN[g3i], k = Math.min(g3h, o.h.length-1);
+  $("g3fb").innerHTML = `<b>Hint ${k+1}/${o.h.length}:</b> ${o.h[k]}`; g3h++;
+};
+$("g3model").onclick = () => {
+  $("g3fb").innerHTML = `<div class="model"><span class="de" lang="de">${TARZAN[g3i].m}</span><br><span class="s">One good version of many. Click it to hear it, then repeat it without looking.</span></div>`;
+};
+$("g3next").onclick = () => { g3i = (g3i+1) % TARZAN.length; g3show(); };
+g3show();
+$("g3paper").innerHTML = TARZAN.map((o,i) => `<div class="pq"><b>${i+1}.</b> <i>“${o.t}”</i> → use <b>${o.use.join("</b> + <b>")}</b><div class="line"></div><div class="line"></div></div>`).join("");
+$("g3key").innerHTML = TARZAN.map((o,i) => `<p><b>${i+1}.</b> <span lang="de">${o.m}</span></p>`).join("");
+
+/* ---------- Protocol timer ---------- */
+const PH = [60,60,90,60,30], TOTAL = 300;
+let pT = null, pStart = 0;
+function pDraw(el){
+  const left = Math.max(0, TOTAL-el);
+  $("clock").textContent = Math.floor(left/60) + ":" + String(Math.floor(left%60)).padStart(2,"0");
+  let acc = 0, on = -1;
+  PH.forEach((d,i) => { if(el>=acc && el<acc+d) on = i; acc += d; });
+  [...$("steps").children].forEach((li,i) => li.classList.toggle("on", pT!==null && i===on));
+}
+function pReset(){ clearInterval(pT); pT = null; pDraw(0); $("pGo").disabled = false; }
+$("pGo").onclick = () => {
+  pStart = Date.now(); $("pGo").disabled = true;
+  pT = setInterval(() => {
+    const el = (Date.now()-pStart)/1000;
+    if(el >= TOTAL){ pReset(); $("clock").textContent = "Fertig."; return; }
+    pDraw(el);
+  }, 250);
+  pDraw(0);
+};
+$("pStop").onclick = pReset;
+})();
+</script>
+</body>
+</html>

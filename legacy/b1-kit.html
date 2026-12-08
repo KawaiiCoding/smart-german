@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch OS — B1 Speaking Kit</title>
+<style>
+:root{
+  --bg:#f5f3ec; --card:#fffdf8; --ink:#1c1b19; --mute:#6b675f; --line:#ddd8cc;
+  --nom:#1d5fd0; --akk:#c7361b; --dat:#1f8a4c;
+  --vb:#6d28d9; --te:#0e7490; --ka:#b45309; --mo:#be185d; --lo:#4d7c0f;
+  --gold:#d79a00; --good:#1f8a4c; --bad:#c7361b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141412; --card:#1d1c1a; --ink:#ece9e1; --mute:#a39e93; --line:#35332e;
+    --nom:#74abff; --akk:#ff8d73; --dat:#62d08d;
+    --vb:#b896ff; --te:#55c6de; --ka:#f0aa4d; --mo:#f783b6; --lo:#a5d35d;
+    --gold:#f2c14a; --good:#62d08d; --bad:#ff8d73;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.flag{height:5px;background:linear-gradient(#111 0 33.3%,#d00 33.3% 66.6%,#f5c400 66.6%)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:4px;align-items:center;padding:8px 16px;flex-wrap:wrap}
+nav b{margin-right:auto;letter-spacing:.02em}
+nav a{color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:6px;font-size:14px}
+nav a:hover{background:var(--line)}
+main{max-width:1060px;margin:0 auto;padding:16px}
+header.hero{padding:28px 0 8px}
+header.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+header.hero p{margin:0;color:var(--mute);max-width:70ch}
+section.sheet{margin:28px 0}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline}
+h2 .n{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--mute)}
+h3{font-size:16px;margin:0 0 8px}
+h4{font-size:13px;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.lead{color:var(--mute);margin:0 0 14px;max-width:80ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2>.card,.grid3>.card{margin:0}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 8px;padding-left:20px}
+li{margin:2px 0}
+small,.s{font-size:13px;color:var(--mute)}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.de{font-weight:600;cursor:pointer}
+.de:hover{text-decoration:underline dotted;text-underline-offset:3px}
+.en{color:var(--mute);font-size:.92em}
+.nom{color:var(--nom)}.akk{color:var(--akk)}.dat{color:var(--dat)}
+.vb{color:var(--vb)}.te{color:var(--te)}.ka{color:var(--ka)}.mo{color:var(--mo)}.lo{color:var(--lo)}
+.vb,.te,.ka,.mo,.lo,.nom,.akk,.dat{font-weight:700}
+.tag{display:inline-block;font:600 11px/1 ui-monospace,Menlo,monospace;padding:3px 6px;border-radius:4px;
+  border:1px solid currentColor;vertical-align:1px;letter-spacing:.03em}
+
+/* sentence architecture */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+table.arch td:nth-child(2),table.arch td:nth-child(4){color:var(--vb);font-weight:700;white-space:nowrap;
+  background:color-mix(in srgb,var(--vb) 10%,transparent)}
+table.arch td:nth-child(1){white-space:nowrap;font-weight:600}
+table.arch td:nth-child(5){color:var(--mute);font-size:13px}
+table.arch th:nth-child(2),table.arch th:nth-child(4){color:var(--vb)}
+table.case td,table.case th{text-align:center}
+table.case td:first-child,table.case th:first-child{text-align:left}
+table.case td{font-weight:600}
+table.case .chg{border-radius:4px;background:color-mix(in srgb,currentColor 14%,transparent);font-weight:800}
+tr.rn td{color:var(--nom)}tr.ra td{color:var(--akk)}tr.rd td{color:var(--dat)}
+.flow{counter-reset:f;list-style:none;padding:0}
+.flow li{counter-increment:f;padding-left:30px;position:relative;margin:6px 0}
+.flow li::before{content:counter(f);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+  background:var(--ink);color:var(--bg);font:700 12px/21px ui-monospace,monospace;text-align:center}
+.split{font-family:ui-monospace,Menlo,monospace;font-size:.95em}
+.split i{font-style:normal;color:var(--mute)}
+
+/* chunk lists */
+.cols2{columns:2;column-gap:24px}
+.cols3{columns:3;column-gap:24px}
+@media (max-width:760px){.cols2,.cols3{columns:1}}
+.item{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}
+.item .k{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700}
+.item .de,.item .en{display:block}
+.grp{break-inside:avoid;margin-bottom:10px}
+.grp ul{list-style:none;padding:0}
+.grp li{padding:4px 0;border-bottom:1px solid var(--line)}
+.grp li .de,.grp li .en{display:block}
+
+/* games */
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--ink);
+  border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{background:var(--line)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.pri:hover{opacity:.85}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.lego{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.brick{border:2px solid currentColor;border-radius:8px;padding:6px 10px 7px;cursor:pointer;font-weight:700;
+  background:color-mix(in srgb,currentColor 9%,transparent);user-select:none}
+.brick small{display:block;font:600 10px/1.2 ui-monospace,monospace;letter-spacing:.06em;color:inherit;opacity:.75}
+.brick.fixed{cursor:default;color:var(--mute)}
+.brick.p1{color:var(--ink)}
+.out{font-size:20px;font-weight:700;line-height:1.35;margin:6px 0}
+.trans{color:var(--mute);min-height:1.5em}
+.hud{display:flex;gap:16px;flex-wrap:wrap;font:600 14px ui-monospace,Menlo,monospace}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left}
+.prompt{font-size:19px;font-weight:700;margin:8px 0 12px;min-height:2.6em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opts button{text-align:left;font-family:ui-monospace,Menlo,monospace;padding:12px}
+.opts button.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 20%,transparent)}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,transparent)}
+.fb{min-height:3.2em;margin-top:10px}
+.fb .good{color:var(--good);font-weight:700}.fb .bad{color:var(--bad);font-weight:700}
+.tarzan{font-size:19px;font-weight:700;font-style:italic;margin:6px 0}
+textarea{width:100%;min-height:84px;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);resize:vertical}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 4px 4px 0;
+  font:600 13px ui-monospace,Menlo,monospace}
+.model{border-left:3px solid var(--gold);padding-left:12px;margin-top:10px}
+table.dice td,table.dice th{font-size:13px;padding:4px 6px}
+table.dice td:first-child{font:700 14px ui-monospace,monospace}
+
+/* protocol */
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px;border-radius:8px;border:1px solid transparent}
+.steps li.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.steps .t{font:700 13px/1.6 ui-monospace,Menlo,monospace;color:var(--mute)}
+.clock{font:700 34px/1 ui-monospace,Menlo,monospace}
+.week{display:flex;gap:6px;margin-top:6px}
+.week span{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:6px;font:600 10px/1 ui-monospace,monospace;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:3px;color:var(--mute)}
+footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
+.print-only{display:none}
+
+/* ---------- PRINT ---------- */
+@page{size:A4;margin:9mm 10mm}
+@media print{
+  :root{--bg:#fff;--card:#fff;--ink:#000;--mute:#444;--line:#bbb;
+    --nom:#1d5fd0;--akk:#c7361b;--dat:#1f8a4c;--vb:#6d28d9;--te:#0e7490;--ka:#b45309;--mo:#be185d;--lo:#4d7c0f;--gold:#b88400}
+  body{font-size:7.9pt;line-height:1.28}
+  nav,.screen-only,button,footer,.flag{display:none!important}
+  .print-only{display:block}
+  main{max-width:none;padding:0}
+  header.hero{padding:0 0 2pt}
+  header.hero h1{font-size:15pt;margin:0;display:inline}
+  header.hero p{display:inline;font-size:7.5pt;margin-left:6pt}
+  section.sheet{margin:0;break-before:page}
+  section.sheet:first-of-type{break-before:auto}
+  h2{font-size:12pt;margin:0 0 2pt;border-bottom:1.5pt solid #000;padding-bottom:1pt}
+  h2 .n{font-size:8pt}
+  h3{font-size:9pt;margin:0 0 2pt}
+  h4{font-size:7pt;margin:4pt 0 1pt}
+  .lead{margin:0 0 3pt;max-width:none;font-size:7.5pt}
+  .card{padding:5pt 7pt;margin:4pt 0;border-radius:4pt;break-inside:avoid;border-color:#999}
+  .grid2,.grid3{gap:4pt}
+  .grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}
+  .cols2{columns:2;column-gap:12pt}.cols3{columns:3;column-gap:12pt}
+  p{margin:0 0 2.5pt}
+  ul,ol{margin:0 0 2.5pt;padding-left:11pt}
+  li{margin:0}
+  small,.s,.en,table.arch td:nth-child(5){font-size:7pt}
+  th,td{padding:1.5pt 4pt}
+  th{font-size:6.3pt}
+  table.dice td,table.dice th{font-size:7.3pt;padding:1.5pt 3pt}
+  table.dice td:first-child{font-size:8pt}
+  .item{padding:1.5pt 0}
+  .item .k{font-size:7.3pt}
+  .item .de,.item .en{display:inline}
+  .grp{margin-bottom:4pt}
+  .grp li{padding:1pt 0}
+  .grp li .de,.grp li .en{display:inline}
+  .de{cursor:auto}
+  .flow li{padding-left:15pt;margin:2pt 0}
+  .flow li::before{width:11pt;height:11pt;font-size:7pt;line-height:11pt;top:0}
+  .tag{font-size:6.3pt;padding:1pt 3pt}
+  .steps li{grid-template-columns:54pt 1fr;padding:1.5pt 0;gap:4pt}
+  .steps .t{font-size:7.3pt}
+  .week span{width:20pt;height:20pt;font-size:6pt}
+  .line{border-bottom:.6pt solid #888;height:13pt}
+  .pq{break-inside:avoid;padding:1.5pt 0}
+  .key{font-size:6.6pt;color:#333}
+  .blank{display:inline-block;border-bottom:.6pt solid #000;width:74pt}
+}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<nav>
+  <b>Deutsch OS</b>
+  <a href="#os">1 · System</a>
+  <a href="#chunks">2 · Chunks</a>
+  <a href="#games">3 · Games</a>
+  <a href="#protocol">4 · Protocol</a>
+  <button onclick="window.print()">Print (4 pages)</button>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Deutsch OS — B1 Speaking Kit</h1>
+  <p>German is a rule-driven system with a small kernel. Learn the kernel, load pre-compiled chunks, then talk before your inner grammarian wakes up. <span class="screen-only">Click any <b>bold German sentence</b> to hear it.</span></p>
+</header>
+
+<!-- ================= 1. OPERATING SYSTEM ================= -->
+<section class="sheet" id="os">
+  <h2><span class="n">01</span> The German Operating System</h2>
+  <p class="lead">Three subsystems do almost all the work: where the verb sits, which case an article takes, and how words are assembled from parts.</p>
+
+  <div class="card">
+    <h3>A · Sentence architecture: the verb bracket (<i>Satzklammer</i>)</h3>
+    <div class="scroll">
+    <table class="arch">
+      <tr><th>Position 1<br>one element, your choice</th><th>V2<br>conjugated verb</th><th>Middle field<br>(subject) · <span class="te">Te</span> · <span class="ka">Ka</span> · <span class="mo">Mo</span> · <span class="lo">Lo</span> · objects</th><th>End<br>rest of the verb</th><th>Pattern</th></tr>
+      <tr><td>Ich</td><td>muss</td><td><span class="te">morgen</span> <span class="ka">wegen des Antrags</span> <span class="mo">mit dem Bus</span> <span class="lo">zum Bürgeramt</span></td><td>fahren.</td><td>modal + infinitive</td></tr>
+      <tr><td><span class="te">Morgen</span></td><td>fahre</td><td>ich <span class="ka">wegen des Antrags</span> <span class="mo">mit dem Bus</span> <span class="lo">zum Bürgeramt</span>.</td><td>—</td><td>time moved to front → subject hops behind the verb</td></tr>
+      <tr><td>Gestern</td><td>habe</td><td>ich den Antrag endlich online</td><td>ausgefüllt.</td><td>Perfekt: haben/sein + participle</td></tr>
+      <tr><td>Ich</td><td>rufe</td><td>Sie <span class="te">morgen</span> <span class="ka">wegen des Termins</span></td><td>an.</td><td>separable verb: prefix closes the bracket</td></tr>
+      <tr><td>…, weil</td><td>∅ →</td><td>ich <span class="te">morgen</span> <span class="lo">zum Bürgeramt</span></td><td>fahren muss.</td><td>sub-clause (weil, dass, obwohl, wenn): conjugated verb goes last</td></tr>
+    </table>
+    </div>
+    <div class="grid2" style="margin-top:8px">
+      <ul>
+        <li><b>V2:</b> in a statement the conjugated verb is the <i>second element</i>, always. Position 1 holds exactly one element: subject, time, place, a whole sub-clause.</li>
+        <li><b>Bracket:</b> everything else that is verbal (infinitive, participle, separable prefix) goes to the very end. Listeners wait for it; so can you.</li>
+        <li><b>Verb first</b> only for yes/no questions and commands: <span class="de" lang="de">Haben Sie einen Termin?</span></li>
+      </ul>
+      <ul>
+        <li><b>TeKaMoLo</b> is the default order of the middle: <span class="te">when</span> → <span class="ka">why</span> → <span class="mo">how</span> → <span class="lo">where</span>. It is a default, not a law; whatever you want to stress goes to position 1.</li>
+        <li><b>Pronouns first:</b> short pronouns (mich, es, Ihnen) come right after the verb/subject, before everything else.</li>
+        <li><b>Speaking hack:</b> say position 1, say the verb, and you have bought the whole middle field as thinking time.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>B · The case engine</h3>
+      <table class="case">
+        <tr><th></th><th>masc.</th><th>neut.</th><th>fem.</th><th>plural</th></tr>
+        <tr class="rn"><td>Nominativ · subject</td><td>der / ein</td><td>das / ein</td><td>die / eine</td><td>die</td></tr>
+        <tr class="ra"><td>Akkusativ · direct object</td><td><span class="chg">den / einen</span></td><td>das / ein</td><td>die / eine</td><td>die</td></tr>
+        <tr class="rd"><td>Dativ · recipient, location</td><td><span class="chg">dem / einem</span></td><td><span class="chg">dem / einem</span></td><td><span class="chg">der / einer</span></td><td><span class="chg">den + -n</span></td></tr>
+      </table>
+      <p class="s" style="margin-top:6px">Shaded = the only cells that differ from Nominativ. Akkusativ changes <b>one</b> thing (der → den). Dativ: <b>-m, -m, -r, -n</b>, and plural nouns add -n (<span class="de dat" lang="de">mit den Kindern</span>). <i>mein, kein, Ihr</i> take the same endings as <i>ein</i>.</p>
+      <p class="s"><span class="nom">ich du er sie wir Sie</span> → <span class="akk">mich dich ihn sie uns Sie</span> → <span class="dat">mir dir ihm ihr uns Ihnen</span></p>
+      <h4>Decision order (first match wins)</h4>
+      <ol class="flow">
+        <li><b>Preposition present? It decides.</b><br>
+          <span class="akk">Akk only:</span> für, um, durch, ohne, gegen, bis<br>
+          <span class="dat">Dat only:</span> aus, bei, mit, nach, seit, von, zu<br>
+          Two-way (in, an, auf, über, unter, vor, hinter, neben, zwischen): <span class="akk">destination → Akk</span> (<span class="de" lang="de">Ich gehe ins Amt</span>), <span class="dat">location → Dat</span> (<span class="de" lang="de">Ich bin im Amt</span>).</li>
+        <li><b>Dative verb?</b> <span class="dat">helfen, danken, gefallen, gehören, antworten, passen, glauben</span> → Dat (<span class="de" lang="de">Können Sie mir helfen?</span>).</li>
+        <li><b>Otherwise:</b> doer = <span class="nom">Nom</span>, thing acted on = <span class="akk">Akk</span>, receiver = <span class="dat">Dat</span> (<span class="de" lang="de">Ich gebe dem Beamten den Antrag</span>).</li>
+      </ol>
+      <p class="s">Fusions you will hear constantly: im, am, zum, zur, vom, beim, ins. Wrong gender costs zero comprehension; keep talking.</p>
+    </div>
+
+    <div class="card">
+      <h3>C · Prefix &amp; compound decoding</h3>
+      <h4>Separable · stressed · prefix flies to the end · participle with -ge-</h4>
+      <p><b>an-</b> on / at / start: anrufen, anfangen, anmelden · <b>aus-</b> out / off / to completion: ausfüllen, aussteigen, ausmachen · <b>ein-</b> into: einreichen, einziehen, einsteigen · <b>ab-</b> off / away: abgeben, abholen, absagen · <b>mit-</b> along: mitbringen · <b>vor-</b> ahead: vorbereiten, vorstellen</p>
+      <h4>Inseparable · unstressed · never splits · no -ge-</h4>
+      <p><b>ver-</b> change, away, or gone wrong: verlängern, verpassen, verlieren, sich verlaufen · <b>be-</b> aims the verb at an object: antworten auf → beantworten, Antrag → beantragen, bezahlen, bestätigen · <b>er-</b> result reached: erhalten, erreichen, erklären · <b>ent-</b> away / un-: entscheiden, entschuldigen</p>
+      <h4>um- is both</h4>
+      <p>Separable = change: <span class="de" lang="de">Ich ziehe um</span> (move house), umsteigen, ummelden. Inseparable = around: umarmen. Test: stress on the prefix → it separates. <span class="de" lang="de">Ich habe angerufen</span> vs. <span class="de" lang="de">Ich habe bezahlt</span>.</p>
+      <p class="s">One stem, a whole bureaucracy: <b>an</b>melden register · <b>ab</b>melden deregister · <b>um</b>melden re-register · sich melden get in touch.</p>
+      <h4>Compounds: read from the right</h4>
+      <p class="s">The last part is the thing itself and sets the gender; everything before it only describes. An -s- between parts is glue. Endings -ung, -heit, -keit, -schaft are always <i>die</i>.</p>
+      <p><span class="split">Ein·bürger·ung<i>·s·</i><b>antrag</b></span> — Bürger citizen → einbürgern make into a citizen → + Antrag application = <b>der</b> naturalization application</p>
+      <p><span class="split">Aufenthalt<i>·s·</i><b>titel</b></span> — Aufenthalt stay + Titel title = <b>der</b> residence permit</p>
+      <p><span class="split">Termin·<b>vereinbarung</b></span> — Termin appointment + vereinbaren agree on = <b>die</b> appointment booking</p>
+      <p><span class="split">Staat<i>·s·</i>angehör·ig·<b>keit</b></span> — Staat state + angehören belong to = <b>die</b> citizenship</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. CHUNKS ================= -->
+<section class="sheet" id="chunks">
+  <h2><span class="n">02</span> High-leverage chunks</h2>
+  <p class="lead">Store the verb, its preposition and its case as one unit. Retrieval beats computation when you are mid-sentence.</p>
+
+  <div class="card">
+    <h3>20 power verbs + preposition <span class="tag akk">AKK</span> <span class="tag dat">DAT</span></h3>
+    <div class="cols2" id="verbList"></div>
+    <p class="s" style="margin-top:6px">Pattern worth noticing: in fixed verb chunks, <b>auf</b> and <b>über</b> take Akkusativ. <i>freuen auf</i> looks forward; <i>freuen über</i> reacts to something that already exists.</p>
+  </div>
+
+  <div class="card">
+    <h3>15 connectors &amp; fillers — sorted by what they do to the verb</h3>
+    <div class="cols2">
+      <div class="grp"><h4>Position 1 → verb comes next</h4>
+        <div class="item"><span class="k">deshalb</span> <span class="en">that's why</span> <span class="de" lang="de">Ich arbeite hier, deshalb möchte ich auch hier wählen.</span></div>
+        <div class="item"><span class="k">trotzdem</span> <span class="en">still, nevertheless</span> <span class="de" lang="de">Es regnet. Trotzdem fahre ich mit dem Rad.</span></div>
+        <div class="item"><span class="k">allerdings</span> <span class="en">however, mind you</span> <span class="de" lang="de">Die Wohnung ist schön, allerdings ist sie ziemlich teuer.</span></div>
+        <div class="item"><span class="k">außerdem</span> <span class="en">besides</span> <span class="de" lang="de">Außerdem spreche ich inzwischen ganz gut Deutsch.</span></div>
+        <div class="item"><span class="k">eigentlich</span> <span class="en">actually (softens)</span> <span class="de" lang="de">Eigentlich wollte ich nur kurz etwas fragen.</span></div>
+        <div class="item"><span class="k">meiner Meinung nach</span> <span class="en">in my opinion</span> <span class="de" lang="de">Meiner Meinung nach ist das fair.</span></div>
+        <div class="item"><span class="k">ehrlich gesagt</span> <span class="en">honestly</span> <span class="de" lang="de">Ehrlich gesagt habe ich das Formular nicht verstanden.</span></div>
+      </div>
+      <div class="grp"><h4>Verb goes to the end</h4>
+        <div class="item"><span class="k">weil</span> <span class="en">because</span> <span class="de" lang="de">Ich bleibe, weil ich hier zu Hause bin.</span></div>
+        <div class="item"><span class="k">obwohl</span> <span class="en">although</span> <span class="de" lang="de">Obwohl ich müde bin, gehe ich zum Deutschkurs.</span></div>
+      </div>
+      <div class="grp"><h4>Two-part frames</h4>
+        <div class="item"><span class="k">zwar … aber</span> <span class="en">admittedly … but</span> <span class="de" lang="de">Das ist zwar kompliziert, aber machbar.</span></div>
+        <div class="item"><span class="k">einerseits … andererseits</span> <span class="en">on one hand … on the other</span> <span class="de" lang="de">Einerseits ist Berlin laut, andererseits wird es nie langweilig.</span></div>
+      </div>
+      <div class="grp"><h4>Fillers: no effect on word order, large effect on how you sound</h4>
+        <div class="item"><span class="k">nämlich</span> <span class="en">you see (reason, never in position 1)</span> <span class="de" lang="de">Ich kann morgen nicht, ich habe nämlich einen Termin.</span></div>
+        <div class="item"><span class="k">übrigens</span> <span class="en">by the way</span> <span class="de" lang="de">Übrigens, der Aufzug ist wieder kaputt.</span></div>
+        <div class="item"><span class="k">na ja</span> <span class="en">well … (buys two seconds)</span> <span class="de" lang="de">Na ja, das kommt darauf an.</span></div>
+        <div class="item"><span class="k">halt / eben</span> <span class="en">that's just how it is</span> <span class="de" lang="de">Das ist halt so.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Scenario phrases</h3>
+    <div class="cols3">
+      <div class="grp"><h4>Bürgeramt / Ausländerbehörde</h4><ul>
+        <li><span class="de" lang="de">Ich möchte einen Antrag auf Einbürgerung stellen.</span> <span class="en">I'd like to apply for naturalization.</span></li>
+        <li><span class="de" lang="de">Welche Unterlagen muss ich mitbringen?</span> <span class="en">Which documents do I need to bring?</span></li>
+        <li><span class="de" lang="de">Ich habe um zehn Uhr einen Termin bei Frau Schmidt.</span> <span class="en">I have a 10 o'clock appointment with Ms Schmidt.</span></li>
+        <li><span class="de" lang="de">Wie lange dauert die Bearbeitung ungefähr?</span> <span class="en">Roughly how long does processing take?</span></li>
+        <li><span class="de" lang="de">Könnten Sie das bitte noch einmal langsam wiederholen?</span> <span class="en">Could you repeat that slowly, please?</span></li>
+        <li><span class="de" lang="de">Können Sie mir das bitte schriftlich geben?</span> <span class="en">Can I have that in writing, please?</span></li>
+      </ul></div>
+      <div class="grp"><h4>Doctor</h4><ul>
+        <li><span class="de" lang="de">Ich habe seit drei Tagen Halsschmerzen und Fieber.</span> <span class="en">I've had a sore throat and fever for three days.</span></li>
+        <li><span class="de" lang="de">Ich brauche eine Krankschreibung für meinen Arbeitgeber.</span> <span class="en">I need a sick note for my employer.</span></li>
+        <li><span class="de" lang="de">Ich bin gegen Penicillin allergisch.</span> <span class="en">I'm allergic to penicillin.</span></li>
+        <li><span class="de" lang="de">Wie oft soll ich das Medikament nehmen?</span> <span class="en">How often should I take the medication?</span></li>
+      </ul></div>
+      <div class="grp"><h4>Workplace</h4><ul>
+        <li><span class="de" lang="de">Könnten wir das kurz besprechen?</span> <span class="en">Could we discuss this briefly?</span></li>
+        <li><span class="de" lang="de">Das schaffe ich leider nicht bis Freitag.</span> <span class="en">I won't manage that by Friday, I'm afraid.</span></li>
+        <li><span class="de" lang="de">Ich bin mir nicht sicher, ob ich das richtig verstanden habe.</span> <span class="en">I'm not sure I understood that correctly.</span></li>
+        <li><span class="de" lang="de">Ich möchte nächste Woche Urlaub nehmen.</span> <span class="en">I'd like to take leave next week.</span></li>
+      </ul></div>
+      <div class="grp"><h4>Neighbors &amp; small talk</h4><ul>
+        <li><span class="de" lang="de">Na, alles gut bei Ihnen?</span> <span class="en">So, everything all right with you?</span></li>
+        <li><span class="de" lang="de">Könnten Sie vielleicht ein Paket für mich annehmen?</span> <span class="en">Could you possibly take in a parcel for me?</span></li>
+        <li><span class="de" lang="de">Entschuldigung, könnten Sie die Musik etwas leiser machen?</span> <span class="en">Sorry, could you turn the music down a bit?</span></li>
+        <li><span class="de" lang="de">Schönen Feierabend!</span> <span class="en">Enjoy your evening off!</span></li>
+      </ul></div>
+      <div class="grp"><h4>Why I want to become German</h4><ul>
+        <li><span class="de" lang="de">Ich lebe seit fünf Jahren hier und fühle mich in Deutschland zu Hause.</span> <span class="en">I've lived here for five years and feel at home in Germany.</span></li>
+        <li><span class="de" lang="de">Ich möchte wählen und politisch mitbestimmen.</span> <span class="en">I want to vote and have a political say.</span></li>
+        <li><span class="de" lang="de">Meine Zukunft ist hier: Ich arbeite hier und zahle hier Steuern.</span> <span class="en">My future is here: I work and pay taxes here.</span></li>
+        <li><span class="de" lang="de">Das Grundgesetz garantiert Rechte, die mir wichtig sind, zum Beispiel die Meinungsfreiheit.</span> <span class="en">The Basic Law guarantees rights that matter to me, such as freedom of expression.</span></li>
+        <li><span class="de" lang="de">Ich bekenne mich zur freiheitlichen demokratischen Grundordnung.</span> <span class="en">I commit to the free democratic basic order (the official wording).</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. GAMES ================= -->
+<section class="sheet" id="games">
+  <h2><span class="n">03</span> Micro-games</h2>
+  <p class="lead">Each one takes under two minutes. Say every answer aloud; reading silently does not count.</p>
+
+  <!-- GAME 1 -->
+  <div class="card">
+    <h3>Game 1 · Sentence-Bracket Builder (Lego mode)</h3>
+    <p class="s">Every combination is grammatical: 6⁷ = 279,936 sentences. The two <span class="vb">purple</span> bricks are the bracket; watch them stay put while the middle changes.</p>
+    <div class="screen-only">
+      <div class="lego" id="lego"></div>
+      <div class="out de" lang="de" id="legoOut"></div>
+      <div class="trans" id="legoTrans"></div>
+      <div class="btns">
+        <button class="pri" id="legoRoll">Randomize</button>
+        <button id="legoTr">Translate</button>
+        <button id="legoSay">Say it</button>
+        <span class="s" style="align-self:center">Click a brick to swap only that slot.</span>
+      </div>
+    </div>
+    <h4>Paper mode: roll one die per column, read across, speak</h4>
+    <div class="scroll"><table class="dice" id="diceTable"></table></div>
+    <p class="s" style="margin-top:4px">Assembly: Starter + V2 + <b>ich</b> (+ <b>mich</b> if the chunk has one) + Te + Ka + Mo + Lo + chunk + end verb. With <b>habe</b>, use the participle in brackets.</p>
+  </div>
+
+  <!-- GAME 2 -->
+  <div class="card">
+    <h3>Game 2 · Preposition &amp; Case Speed-Decider</h3>
+    <div class="screen-only">
+      <p class="s">10 scenarios, 10 seconds each. Faster answers score more; streaks of 3 and 5 multiply points. Keys 1–4 answer, Enter continues.</p>
+      <div class="hud"><span id="g2q">Question –/10</span><span id="g2score">Score 0</span><span id="g2streak">Streak 0</span><span id="g2best"></span></div>
+      <div class="bar"><i id="g2bar"></i></div>
+      <div class="prompt" id="g2prompt">Ready when you are.</div>
+      <div class="opts" id="g2opts"></div>
+      <div class="fb" id="g2fb"></div>
+      <div class="btns"><button class="pri" id="g2go">Start round</button></div>
+    </div>
+    <div class="print-only">
+      <p class="s">Paper mode: cover page 2. Ten seconds per line: say the full German sentence, write preposition + case. Check against the verb list. 16+ correct = Sachbearbeiter level.</p>
+      <div class="cols2" id="g2paper"></div>
+    </div>
+  </div>
+
+  <!-- GAME 3 -->
+  <div class="card">
+    <h3>Game 3 · Tarzan-to-B1 Upgrade Challenge</h3>
+    <div class="screen-only">
+      <p class="s">The thought is fine; the packaging is not. Rebuild it in natural German using at least two connectors, then compare with the model.</p>
+      <div class="tarzan" id="g3t"></div>
+      <div id="g3use"></div>
+      <textarea id="g3in" lang="de" placeholder="Type your upgrade here, or just say it aloud…"></textarea>
+      <div class="btns">
+        <button class="pri" id="g3check">Check connectors</button>
+        <button id="g3hint">Hint</button>
+        <button id="g3model">Model answer</button>
+        <button id="g3next">Next thought</button>
+      </div>
+      <div class="fb" id="g3fb"></div>
+    </div>
+    <div class="print-only">
+      <p class="s">Paper mode: write or say your upgrade with the two connectors given. Model answers are on page 4.</p>
+      <div id="g3paper"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. PROTOCOL ================= -->
+<section class="sheet" id="protocol">
+  <h2><span class="n">04</span> Zero-Freeze Protocol — 5 minutes a day</h2>
+  <p class="lead">Overthinking is a latency problem. The fix is to make speaking start before analysis does, every day, at low stakes.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="screen-only" style="display:flex;gap:14px;align-items:center;margin-bottom:8px">
+        <span class="clock" id="clock">5:00</span>
+        <button class="pri" id="pGo">Start 5 minutes</button>
+        <button id="pStop">Reset</button>
+      </div>
+      <ol class="steps" id="steps">
+        <li><span class="t">0:00–1:00</span><span><b>Shadow.</b> Read five chunks from page 2 aloud, fast, twice. No translating, just mouth mechanics.</span></li>
+        <li><span class="t">1:00–2:00</span><span><b>Lego.</b> Roll one Game 1 sentence, say it, then swap one slot three times without pausing.</span></li>
+        <li><span class="t">2:00–3:30</span><span><b>Monologue.</b> 90 seconds non-stop about today. You may not stop. Missing word? Say <span class="de" lang="de">Dings</span> or describe it and move on.</span></li>
+        <li><span class="t">3:30–4:30</span><span><b>Upgrade.</b> Take one sentence you just said and rebuild it with two connectors (weil, trotzdem, zwar … aber).</span></li>
+        <li><span class="t">4:30–5:00</span><span><b>Deploy.</b> Pick one sentence you will say to a real person today. Say it three times. Then actually say it.</span></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Rules of engagement</h3>
+      <ul>
+        <li><b>Three-second rule.</b> Start talking within three seconds. Open with a filler (<span class="de" lang="de">Also …</span>, <span class="de" lang="de">Na ja …</span>, <span class="de" lang="de">Eigentlich …</span>) and decide the rest on the way.</li>
+        <li><b>Verb second, then improvise.</b> It is the one rule worth protecting in real time. Endings and genders can be wrong; you will still be understood.</li>
+        <li><b>No mid-sentence repairs.</b> Finish the sentence, then fix it once if you want. Correcting while speaking is what the freeze is made of.</li>
+        <li><b>Spoken and 80% right beats silent and perfect.</b> The B1 oral exam grades communication, not article accuracy.</li>
+        <li><b>Friday log.</b> Record a 30-second voice memo. Compare with last month's, never with yesterday's.</li>
+      </ul>
+      <h4>Rescue lines when the word is gone</h4>
+      <p><span class="de" lang="de">Wie sagt man …?</span> · <span class="de" lang="de">Ich meine …</span> · <span class="de" lang="de">Moment, ich sage das anders.</span> · <span class="de" lang="de">Das Ding, mit dem man …</span></p>
+      <h4>This week</h4>
+      <div class="week"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+    </div>
+  </div>
+  <div class="card print-only">
+    <h3>Game 3 model answers</h3>
+    <div class="key" id="g3key"></div>
+  </div>
+</section>
+
+<footer class="screen-only">Single file, no dependencies. Audio uses your browser's built-in German voice, if it has one. Scores stay in this browser.</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; };
+
+/* ---------- speech ---------- */
+function say(text){
+  if(!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g," "));
+  u.lang = "de-DE"; u.rate = 0.92;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("de"));
+  if(v) u.voice = v;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest(".de");
+  if(el && !el.closest("button")) say(el.textContent);
+});
+
+/* ---------- data: 20 power verbs ---------- */
+// v: chunk, p: preposition, c: case, de/en: example, q: game prompt, x: distractors that would also be acceptable
+const VERBS = [
+ {v:"warten", p:"auf", c:"Akk", de:"Ich warte seit Monaten auf meinen Einbürgerungstermin.", en:"I've been waiting for my citizenship appointment for months.", q:"You are waiting for your citizenship appointment."},
+ {v:"sich kümmern", p:"um", c:"Akk", de:"Ich kümmere mich morgen um den Papierkram.", en:"I'll take care of the paperwork tomorrow.", q:"You'll take care of the paperwork."},
+ {v:"teilnehmen", p:"an", c:"Dat", de:"Ich habe an einem Integrationskurs teilgenommen.", en:"I took part in an integration course.", q:"You took part in an integration course."},
+ {v:"abhängen", p:"von", c:"Dat", de:"Das hängt vom Sachbearbeiter ab.", en:"That depends on the case officer.", q:"Whether it works out depends on the case officer."},
+ {v:"sich freuen", p:"auf", c:"Akk", de:"Ich freue mich auf den Feierabend.", en:"I'm looking forward to finishing work.", q:"You're looking forward to the end of the workday (still ahead).", x:["an Dat"]},
+ {v:"sich freuen", p:"über", c:"Akk", de:"Ich habe mich über den positiven Bescheid gefreut.", en:"I was happy about the approval notice.", q:"You're happy about the approval letter that just arrived.", x:["an Dat"], force:"auf Akk"},
+ {v:"sich interessieren", p:"für", c:"Akk", de:"Ich interessiere mich für den deutschen Föderalismus. Wirklich.", en:"I'm interested in German federalism. Really.", q:"You're interested in German politics.", x:["an Dat"]},
+ {v:"sich beschweren", p:"über", c:"Akk", de:"Mein Nachbar beschwert sich über den Lärm.", en:"My neighbor is complaining about the noise.", q:"Your neighbor complains about the noise.", x:["bei Dat"]},
+ {v:"denken", p:"an", c:"Akk", de:"Ich denke oft an meinen ersten Tag in Berlin.", en:"I often think of my first day in Berlin.", q:"Your first day in Berlin crosses your mind.", x:["über Akk"]},
+ {v:"nachdenken", p:"über", c:"Akk", de:"Ich muss über den Vorschlag nachdenken.", en:"I need to think the proposal over.", q:"You need to think a proposal over."},
+ {v:"sprechen", p:"mit", c:"Dat", de:"Ich muss mit meinem Vermieter sprechen.", en:"I need to talk to my landlord.", q:"You need to have a word with your landlord.", x:["über Akk","von Dat","zu Dat"]},
+ {v:"sich erinnern", p:"an", c:"Akk", de:"Erinnern Sie sich an meinen Antrag?", en:"Do you remember my application?", q:"You ask the clerk whether she remembers your application."},
+ {v:"sich gewöhnen", p:"an", c:"Akk", de:"Ich habe mich an den Berliner Winter gewöhnt. Fast.", en:"I've got used to the Berlin winter. Almost.", q:"You've gotten used to the Berlin winter."},
+ {v:"sich bewerben", p:"um", c:"Akk", de:"Ich bewerbe mich um einen neuen Job.", en:"I'm applying for a new job.", q:"You're applying for a new job.", x:["auf Akk","bei Dat","für Akk"]},
+ {v:"bitten", p:"um", c:"Akk", de:"Ich möchte um einen neuen Termin bitten.", en:"I'd like to ask for a new appointment.", q:"You politely request a new appointment.", x:["für Akk"]},
+ {v:"fragen", p:"nach", c:"Dat", de:"Ich habe nach dem Weg zum Bürgeramt gefragt.", en:"I asked for directions to the Bürgeramt.", q:"You ask someone for the way to the Bürgeramt.", x:["um Akk"]},
+ {v:"sich entscheiden", p:"für", c:"Akk", de:"Ich habe mich für den deutschen Pass entschieden.", en:"I've decided on the German passport.", q:"You've decided in favor of the German passport.", x:["zu Dat","über Akk"]},
+ {v:"sich vorbereiten", p:"auf", c:"Akk", de:"Ich bereite mich auf den Einbürgerungstest vor.", en:"I'm preparing for the naturalization test.", q:"You're preparing for the Einbürgerungstest.", x:["für Akk"]},
+ {v:"Angst haben", p:"vor", c:"Dat", de:"Ich habe keine Angst vor dem Test.", en:"I'm not afraid of the test.", q:"You're (not) afraid of the test.", x:["um Akk"]},
+ {v:"sich ärgern", p:"über", c:"Akk", de:"Ich ärgere mich über den Zugausfall.", en:"I'm annoyed about the cancelled train.", q:"You're annoyed about the cancelled train."}
+];
+const cls = c => c==="Akk" ? "akk" : "dat";
+$("verbList").innerHTML = VERBS.map(o =>
+  `<div class="item"><span class="k">${o.v} <span class="${cls(o.c)}">${o.p} + ${o.c}</span></span> <span class="de" lang="de">${o.de}</span> <span class="en">${o.en}</span></div>`).join("");
+$("g2paper").innerHTML = shuffle(VERBS).map((o,i) =>
+  `<div class="pq">${i+1}. ${o.q} <span class="mono">${o.v} <span class="blank"></span></span></div>`).join("");
+
+/* ---------- Game 1: Lego ---------- */
+const L = {
+  start:[["Leider","Unfortunately,"],["Ehrlich gesagt","Honestly,"],["Laut meinem Sachbearbeiter","According to my case officer,"],["Natürlich","Of course,"],["Zum Glück","Luckily,"],["Trotzdem","Nevertheless,"]],
+  open:[["muss","I have to","inf"],["will","I want to","inf"],["kann","I can","inf"],["darf","I'm allowed to","inf"],["werde","I will","inf"],["habe","I","part"]],
+  te:[["heute","today"],["ausgerechnet heute","today of all days"],["jeden Montag","every Monday"],["um sieben Uhr morgens","at seven in the morning"],["den ganzen Vormittag","all morning"],["schon wieder","yet again"]],
+  ka:[["wegen der Bürokratie","because of the bureaucracy"],["aus Prinzip","on principle"],["wegen eines fehlenden Formulars","because of a missing form"],["aus reiner Verzweiflung","out of sheer desperation"],["dank meines Nachbarn","thanks to my neighbor"],["wegen der BVG","because of Berlin public transport"]],
+  mo:[["geduldig","patiently"],["mit einem Lächeln","with a smile"],["ohne Kaffee","without coffee"],["höflich, aber bestimmt","politely but firmly"],["in dreifacher Ausfertigung","in triplicate"],["völlig entspannt","completely relaxed"]],
+  lo:[["im Bürgeramt","at the Bürgeramt"],["in der U8","on the U8"],["im Treppenhaus","in the stairwell"],["im Wartezimmer","in the waiting room"],["im Büro","at the office"],["vor dem Späti","outside the corner shop"]],
+  chunk:[
+    {r:0,o:"auf meinen Termin",inf:"warten",part:"gewartet",en:"wait for my appointment",past:"waited for my appointment"},
+    {r:1,o:"um meinen Antrag",inf:"kümmern",part:"gekümmert",en:"take care of my application",past:"took care of my application"},
+    {r:0,o:"an einem Integrationskurs",inf:"teilnehmen",part:"teilgenommen",en:"take part in an integration course",past:"took part in an integration course"},
+    {r:1,o:"über den Lärm",inf:"beschweren",part:"beschwert",en:"complain about the noise",past:"complained about the noise"},
+    {r:1,o:"auf den deutschen Pass",inf:"freuen",part:"gefreut",en:"look forward to the German passport",past:"looked forward to the German passport"},
+    {r:0,o:"über das Grundgesetz",inf:"nachdenken",part:"nachgedacht",en:"think about the Basic Law",past:"thought about the Basic Law"}
+  ]
+};
+const SLOTS = [["start","POS 1","p1"],["open","V2","vb"],["te","TE · when","te"],["ka","KA · why","ka"],["mo","MO · how","mo"],["lo","LO · where","lo"],["chunk","CHUNK","p1"]];
+const st = {};
+function legoRender(){
+  const o = L.open[st.open], c = L.chunk[st.chunk], endV = o[2]==="part" ? c.part : c.inf;
+  const brick = (key,label,cl,text) => `<span class="brick ${cl}" data-k="${key}"><small>${label}</small>${text}</span>`;
+  let h = brick("start","POS 1","p1",L.start[st.start][0]) + brick("open","V2","vb",o[0]) +
+          `<span class="brick fixed"><small>SUBJECT</small>ich${c.r?" mich":""}</span>`;
+  ["te","ka","mo","lo"].forEach(k => h += brick(k, SLOTS.find(s=>s[0]===k)[1], k, L[k][st[k]][0]));
+  h += brick("chunk","CHUNK","p1",c.o) + brick("chunk","END","vb",endV);
+  $("lego").innerHTML = h;
+  $("legoOut").textContent = `${L.start[st.start][0]} ${o[0]} ich ${c.r?"mich ":""}${L.te[st.te][0]} ${L.ka[st.ka][0]} ${L.mo[st.mo][0]} ${L.lo[st.lo][0]} ${c.o} ${endV}.`;
+  $("legoTrans").dataset.t = `${L.start[st.start][1]} ${o[1]} ${o[2]==="part"?c.past:c.en} ${L.mo[st.mo][1]} ${L.lo[st.lo][1]} ${L.te[st.te][1]}, ${L.ka[st.ka][1]}.`;
+  $("legoTrans").textContent = "";
+}
+function legoRoll(){ SLOTS.forEach(s => st[s[0]] = Math.floor(Math.random()*6)); legoRender(); }
+$("legoRoll").onclick = legoRoll;
+$("legoTr").onclick = () => $("legoTrans").textContent = $("legoTrans").dataset.t;
+$("legoSay").onclick = () => say($("legoOut").textContent);
+$("lego").onclick = e => { const b = e.target.closest("[data-k]"); if(!b) return; const k=b.dataset.k; st[k]=(st[k]+1)%6; legoRender(); };
+legoRoll();
+// dice table
+(function(){
+  let h = "<tr><th>Die</th><th>Starter</th><th class='vb'>V2 + ich</th><th class='te'>Te · when</th><th class='ka'>Ka · why</th><th class='mo'>Mo · how</th><th class='lo'>Lo · where</th><th>Chunk → <span class='vb'>end verb</span></th></tr>";
+  for(let i=0;i<6;i++){
+    const c = L.chunk[i];
+    h += `<tr><td>${i+1}</td><td>${L.start[i][0]}</td><td class="vb">${L.open[i][0]} ich</td><td>${L.te[i][0]}</td><td>${L.ka[i][0]}</td><td>${L.mo[i][0]}</td><td>${L.lo[i][0]}</td><td>${c.r?"(mich) ":""}${c.o} <span class="vb">${c.inf}</span> <small>(${c.part})</small></td></tr>`;
+  }
+  $("diceTable").innerHTML = h;
+})();
+
+/* ---------- Game 2: speed decider ---------- */
+const POOL = ["auf Akk","auf Dat","an Akk","an Dat","über Akk","über Dat","um Akk","von Dat","mit Dat","für Akk","nach Dat","zu Dat","bei Dat","vor Dat","vor Akk","in Akk"];
+const TWOWAY = ["auf","an","über","vor","in"];
+const ROUND = 10, LIMIT = 10000;
+const g2 = {qs:[], i:-1, score:0, streak:0, right:0, t0:0, raf:0, open:false};
+let best = 0; try{ best = +localStorage.getItem("deutschos.best") || 0; }catch(e){}
+const showBest = () => $("g2best").textContent = best ? "Best " + best : "";
+showBest();
+function g2opts(o){
+  const right = o.p+" "+o.c, ban = new Set([right].concat(o.x||[]));
+  const wrong = [];
+  if(o.force) wrong.push(o.force);
+  if(TWOWAY.includes(o.p)){ const flip = o.p+" "+(o.c==="Akk"?"Dat":"Akk"); if(!ban.has(flip)) wrong.push(flip); }
+  for(const c of shuffle(POOL)){ if(wrong.length>=3) break; if(!ban.has(c) && !wrong.includes(c)) wrong.push(c); }
+  return shuffle([right].concat(wrong.slice(0,3)));
+}
+function g2next(){
+  g2.i++;
+  if(g2.i >= ROUND) return g2end();
+  const o = g2.qs[g2.i];
+  $("g2q").textContent = `Question ${g2.i+1}/${ROUND}`;
+  $("g2prompt").textContent = o.q;
+  $("g2fb").innerHTML = "";
+  $("g2opts").innerHTML = g2opts(o).map((a,n) => { const [p,c]=a.split(" "); return `<button data-a="${a}">${n+1} · ${o.v} ${p} + ${c}</button>`; }).join("");
+  $("g2go").style.visibility = "hidden";
+  g2.open = true; g2.t0 = performance.now();
+  cancelAnimationFrame(g2.raf);
+  (function tick(){
+    const left = Math.max(0, 1-(performance.now()-g2.t0)/LIMIT);
+    $("g2bar").style.transform = `scaleX(${left})`;
+    if(left<=0) return g2answer(null);
+    g2.raf = requestAnimationFrame(tick);
+  })();
+}
+function g2answer(a){
+  if(!g2.open) return;
+  g2.open = false; cancelAnimationFrame(g2.raf);
+  const o = g2.qs[g2.i], right = o.p+" "+o.c, ok = a===right;
+  const left = Math.max(0, 1-(performance.now()-g2.t0)/LIMIT);
+  document.querySelectorAll("#g2opts button").forEach(b => { b.disabled = true; if(b.dataset.a===right) b.classList.add("ok"); else if(b.dataset.a===a) b.classList.add("no"); });
+  let msg;
+  if(ok){
+    g2.streak++; g2.right++;
+    const mult = g2.streak>=5 ? 2 : g2.streak>=3 ? 1.5 : 1;
+    const pts = Math.round((100 + 100*left)*mult);
+    g2.score += pts;
+    const cheer = g2.streak===3 ? " Three in a row: ×1.5." : g2.streak===5 ? " Five in a row: ×2. The Amt is nervous." : g2.streak>=8 ? " Unverschämt gut." : "";
+    msg = `<span class="good">Richtig. +${pts}</span>${cheer}`;
+  } else {
+    g2.streak = 0;
+    msg = `<span class="bad">${a===null ? "Too slow." : "Nope."}</span> It's <b>${o.v} ${o.p} + ${o.c}</b>.`;
+  }
+  $("g2fb").innerHTML = `${msg}<br><span class="de" lang="de">${o.de}</span> <span class="en">${o.en}</span>`;
+  $("g2score").textContent = "Score " + g2.score;
+  $("g2streak").textContent = "Streak " + g2.streak;
+  $("g2go").textContent = g2.i+1 >= ROUND ? "See result" : "Next";
+  $("g2go").style.visibility = "visible"; $("g2go").focus();
+}
+function g2end(){
+  const r = g2.right;
+  const rank = r===10 ? "Ehrenbürger:in. Flawless." : r>=8 ? "Sachbearbeiter level. You could work the desk." : r>=5 ? "Anmeldung survived. Solid, go again." : "Tourist. The chunks on page 2 are waiting.";
+  if(g2.score > best){ best = g2.score; try{ localStorage.setItem("deutschos.best", best); }catch(e){} }
+  showBest();
+  $("g2prompt").textContent = `${r}/${ROUND} correct · ${g2.score} points`;
+  $("g2opts").innerHTML = ""; $("g2fb").textContent = rank;
+  $("g2bar").style.transform = "scaleX(1)";
+  $("g2q").textContent = "Question –/10";
+  $("g2go").textContent = "Play again"; g2.i = -1;
+}
+$("g2go").onclick = () => {
+  if(g2.i === -1){ g2.qs = shuffle(VERBS).slice(0,ROUND); g2.score=0; g2.streak=0; g2.right=0; $("g2score").textContent="Score 0"; $("g2streak").textContent="Streak 0"; }
+  g2next();
+};
+$("g2opts").onclick = e => { const b = e.target.closest("button"); if(b && !b.disabled) g2answer(b.dataset.a); };
+document.addEventListener("keydown", e => {
+  if(/TEXTAREA|INPUT/.test(e.target.tagName) || !g2.open) return;
+  const n = "1234".indexOf(e.key);
+  if(n>=0){ const b = document.querySelectorAll("#g2opts button")[n]; if(b){ e.preventDefault(); g2answer(b.dataset.a); } }
+});
+
+/* ---------- Game 3: Tarzan ---------- */
+const TARZAN = [
+ {t:"I live here 5 years, I work, I like democracy, give passport.", use:["weil","deshalb"],
+  h:["seit + present tense for something still going on. After weil the verb goes last.","Ich lebe seit … und … . Weil mir … wichtig ist, möchte ich … – deshalb beantrage ich … ."],
+  m:"Ich lebe seit fünf Jahren in Deutschland und arbeite hier. Weil mir die Demokratie wichtig ist, möchte ich auch mitbestimmen – deshalb beantrage ich die deutsche Staatsangehörigkeit."},
+ {t:"Appointment impossible. Website broken. Me angry. But I try again.", use:["eigentlich","trotzdem"],
+  h:["Open with Eigentlich wollte ich … to show the plan that failed. trotzdem takes position 1, so the verb follows it.","Eigentlich wollte ich …, aber … funktioniert … nicht. Das ärgert mich, trotzdem versuche ich … ."],
+  m:"Eigentlich wollte ich online einen Termin buchen, aber die Website funktioniert mal wieder nicht. Das ärgert mich, trotzdem versuche ich es morgen noch einmal."},
+ {t:"Neighbor loud. Night. Me no sleep. Please stop.", use:["eigentlich","allerdings"],
+  h:["Soften first, then state the problem. Könnten Sie … bitte …? is the polite request frame.","Ich will mich eigentlich nicht beschweren, allerdings ist es … so laut, dass ich … . Könnten Sie … ?"],
+  m:"Ich will mich eigentlich nicht beschweren, allerdings ist es nachts oft so laut, dass ich nicht schlafen kann. Könnten Sie ab 22 Uhr bitte etwas leiser sein?"},
+ {t:"Head hurts three days. Pills no help. Need sick note.", use:["zwar … aber","deshalb"],
+  h:["seit drei Tagen + present tense. zwar sits in the middle of clause one, aber opens clause two.","Ich habe seit … . Ich habe zwar … genommen, aber … . Deshalb brauche ich … ."],
+  m:"Ich habe seit drei Tagen starke Kopfschmerzen. Ich habe zwar Tabletten genommen, aber sie helfen nicht. Deshalb brauche ich eine Krankschreibung."},
+ {t:"Boss, too much work. Friday impossible. Monday okay?", use:["deshalb","allerdings"],
+  h:["schaffen = to manage. Offer the alternative with Ich könnte … and close with wäre das in Ordnung?","Ich habe im Moment …, deshalb schaffe ich … . Ich könnte es allerdings … – wäre das … ?"],
+  m:"Ich habe im Moment ziemlich viel zu tun, deshalb schaffe ich das leider nicht bis Freitag. Ich könnte es allerdings bis Montag fertig machen – wäre das in Ordnung?"},
+ {t:"Berlin dirty, expensive, people rude. But I love it.", use:["zwar … aber","trotzdem"],
+  h:["Concede everything with zwar, then turn. sich zu Hause fühlen = to feel at home.","Berlin ist zwar … und …, aber ich fühle mich … trotzdem … ."],
+  m:"Berlin ist zwar dreckig und teuer, und die Leute sind nicht gerade freundlich, aber ich fühle mich hier trotzdem zu Hause."},
+ {t:"Germany good: health insurance, rules. Germany bad: paperwork. My opinion.", use:["meiner Meinung nach","einerseits … andererseits"],
+  h:["After Meiner Meinung nach the verb comes immediately. Same after einerseits and andererseits.","Meiner Meinung nach funktioniert … . Einerseits finde ich … gut, andererseits gibt es … ."],
+  m:"Meiner Meinung nach funktioniert in Deutschland vieles gut, zum Beispiel die Krankenversicherung. Einerseits finde ich klare Regeln gut, andererseits gibt es viel zu viel Papierkram."},
+ {t:"Train cancelled again. Me late. Not my fault.", use:["nämlich","obwohl"],
+  h:["nämlich goes after the verb, never first. After obwohl the conjugated verb goes last: … losgefahren bin.","Es tut mir leid, dass ich … . Die S-Bahn ist nämlich …, obwohl ich extra … ."],
+  m:"Es tut mir leid, dass ich zu spät komme. Die S-Bahn ist nämlich schon wieder ausgefallen, obwohl ich extra früher losgefahren bin."}
+];
+const CONNECTORS = ["eigentlich","allerdings","trotzdem","deshalb","deswegen","zwar","aber","weil","obwohl","außerdem","einerseits","andererseits","ehrlich gesagt","nämlich","übrigens","meiner meinung nach","dass","denn","leider"];
+let g3i = 0, g3h = 0;
+function g3show(){
+  const o = TARZAN[g3i]; g3h = 0;
+  $("g3t").textContent = "“" + o.t + "”";
+  $("g3use").innerHTML = '<span class="s">Suggested: </span>' + o.use.map(u => `<span class="chip">${u}</span>`).join("");
+  $("g3in").value = ""; $("g3fb").innerHTML = "";
+}
+$("g3check").onclick = () => {
+  const raw = $("g3in").value.trim();
+  if(!raw){ $("g3fb").innerHTML = "Nothing typed. If you said it aloud instead: good, that was the point. Open the model answer and compare."; return; }
+  const txt = " " + raw.toLowerCase().replace(/[.,;:!?–—\-"„“()]/g," ").replace(/\s+/g," ") + " ";
+  const found = CONNECTORS.filter(c => txt.includes(" "+c+" "));
+  const words = raw.split(/\s+/).length;
+  let msg;
+  if(found.length>=2) msg = `<span class="good">${found.length} connectors detected:</span> ${found.join(", ")}. Tarzan has left the building. Now say it aloud twice, then compare with the model.`;
+  else if(found.length===1) msg = `<span class="bad">One connector</span> (${found[0]}). Add a second one; try <b>${TARZAN[g3i].use.join("</b> or <b>")}</b>.`;
+  else msg = `<span class="bad">No connectors found.</span> Still Tarzan, just in German. Glue the clauses with <b>${TARZAN[g3i].use.join("</b> and <b>")}</b>.`;
+  if(words<10) msg += " Also: stretch it to at least ten words.";
+  $("g3fb").innerHTML = msg + '<br><span class="s">This checks connectors only, not grammar. The model answer is your reference.</span>';
+};
+$("g3hint").onclick = () => {
+  const o = TARZAN[g3i], h = o.h[Math.min(g3h, o.h.length-1)];
+  $("g3fb").innerHTML = `<b>Hint ${Math.min(g3h,o.h.length-1)+1}/${o.h.length}:</b> ${h}`; g3h++;
+};
+$("g3model").onclick = () => {
+  const o = TARZAN[g3i];
+  $("g3fb").innerHTML = `<div class="model"><span class="de" lang="de">${o.m}</span><br><span class="s">One good version of many. Click it to hear it, then repeat it without looking.</span></div>`;
+};
+$("g3next").onclick = () => { g3i = (g3i+1) % TARZAN.length; g3show(); };
+g3show();
+$("g3paper").innerHTML = TARZAN.map((o,i) => `<div class="pq"><b>${i+1}.</b> <i>“${o.t}”</i> → use <b>${o.use.join("</b> + <b>")}</b><div class="line"></div><div class="line"></div></div>`).join("");
+$("g3key").innerHTML = TARZAN.map((o,i) => `<p><b>${i+1}.</b> <span lang="de">${o.m}</span></p>`).join("");
+
+/* ---------- Protocol timer ---------- */
+const PH = [60,60,90,60,30], TOTAL = 300;
+let pT = null, pStart = 0;
+function pDraw(el){
+  const left = Math.max(0, TOTAL-el);
+  $("clock").textContent = Math.floor(left/60) + ":" + String(Math.floor(left%60)).padStart(2,"0");
+  let acc = 0, on = -1;
+  PH.forEach((d,i) => { if(el>=acc && el<acc+d) on = i; acc += d; });
+  [...$("steps").children].forEach((li,i) => li.classList.toggle("on", pT!==null && i===on));
+}
+function pReset(){ clearInterval(pT); pT = null; pDraw(0); $("pGo").disabled = false; }
+$("pGo").onclick = () => {
+  pStart = Date.now(); $("pGo").disabled = true;
+  pT = setInterval(() => {
+    const el = (Date.now()-pStart)/1000;
+    if(el >= TOTAL){ pReset(); $("clock").textContent = "Fertig."; return; }
+    pDraw(el);
+  }, 250);
+  pDraw(0);
+};
+$("pStop").onclick = pReset;
+})();
+</script>
+</body>
+</html>
