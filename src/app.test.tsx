@@ -166,4 +166,62 @@ describe("app", () => {
     // the lesson's words were fixed when it was opened, so starting it again offers the same batch
     expect(getState().intro[0]).toHaveLength(NEW_WORDS.normal);
   });
+
+  it("a session that was left can be continued at the same step with its answers kept", () => {
+    app();
+    click(/I am a beginner/);
+    click(/Start today's session/);
+    click(/Always in second position/); click(/See the rule/);
+    click(/Next idea/); click(/Got it/);
+    // ten of the 45 new words, then leave in the middle of the deck
+    for (let i = 0; i < 10; i++) { click(/Show meaning/); click(/Knew it/); }
+    click(/Overview/);
+    // what is needed to continue is in storage, so it also survives closing the app
+    const stored = JSON.parse(localStorage.getItem("deutsch-os.v1")!);
+    expect(stored.active).toMatchObject({ day: 0, i: 2 });
+    expect(Object.keys(stored.cards)).toHaveLength(10);
+    expect(screen.getByText(/You stopped at step 3 of 8/)).toBeTruthy();
+    expect(has(/Start today's session/)).toBe(false);
+    click(/Continue where you stopped/);
+    expect(screen.getByRole("heading", { name: "New words" })).toBeTruthy();
+    expect(screen.getByText(`0 / ${NEW_WORDS.normal - 10}`)).toBeTruthy(); // only the words not yet answered
+    expect([...getState().active!.stats.completed].sort()).toEqual([0, 1]);
+    let guard = 0;
+    while (has(/Show meaning/) && guard++ < 100) { click(/Show meaning/); click(/Knew it/); }
+    expect(screen.getByRole("heading", { name: "Listen" })).toBeTruthy();
+    expect(getState().active).toMatchObject({ day: 0, i: 3 });
+    // leaving again and choosing a fresh start discards the saved position, but never the words learned
+    click(/Overview/);
+    click(/Start this lesson from the beginning/);
+    expect(screen.getByRole("heading", { name: "Spot the pattern" })).toBeTruthy();
+    expect(Object.keys(getState().cards)).toHaveLength(NEW_WORDS.normal);
+    expect(getState().active).toMatchObject({ day: 0, i: 0 });
+  });
+
+  it("finishing a session leaves nothing to resume", () => {
+    app();
+    click(/I am a beginner/);
+    click(/Start today's session/);
+    let guard = 0;
+    while (has(/Skip this step/) && guard++ < 20) click(/Skip this step/);
+    expect(getState().active).toBeNull();
+    click(/Back to overview/);
+    expect(has(/Continue where you stopped/)).toBe(false);
+    expect(has(/Start today's session/)).toBe(true);
+  });
+
+  it("details entered under Settings appear in the practice sentences", () => {
+    app();
+    click(/I am a beginner/);
+    click("Settings");
+    fireEvent.change(screen.getByLabelText("First name"), { target: { value: "Ana" } });
+    fireEvent.change(screen.getByLabelText("City you live in"), { target: { value: "Musterstadt" } });
+    expect(getState().profile).toMatchObject({ name: "Ana", city: "Musterstadt" });
+    expect(document.body.textContent).toContain("Ich heiße Ana.");
+    click(/Today/);
+    click(/Start today's session/);
+    click(/Always in second position/); click(/See the rule/);
+    expect(document.body.textContent).toContain("Ich bin Ana.");
+    expect(document.body.textContent).toContain("Ich wohne in Musterstadt.");
+  });
 });

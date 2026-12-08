@@ -6,6 +6,7 @@ import { SPOT } from "../content/spot";
 import { currentDay, lessonWords, planSession, type Step } from "../engine/plan";
 import { nextPace, paceReason, type Pace } from "../engine/pace";
 import { getState, toggleMute, update, useStore } from "../engine/store";
+import { isDue } from "../engine/srs";
 import { levelOf, pct, reviewTomorrow } from "../engine/insight";
 import { Learn } from "../exercises/Learn";
 import { WordDeck, SpeakDeck } from "../exercises/Decks";
@@ -56,20 +57,48 @@ interface Stats {
   completed: Set<number>; // indexes of steps actually finished, not skipped
 }
 
-export function Session({ day, onExit, startAt = 0 }: { day: number; onExit: () => void; startAt?: number }) {
+/** Lists inside a saved plan are brought up to date: words already answered do not come back. */
+function refresh(steps: Step[], now: number): Step[] {
+  const cards = getState().cards;
+  return steps.map((st) =>
+    st.k === "words" ? { ...st, words: st.words.filter((w) => !cards[w.id]) }
+    : st.k === "review" ? { ...st, words: st.words.filter((w) => cards[w.id] && isDue(cards[w.id], now)) }
+    : st);
+}
+const emptyDeck = (st: Step) => (st.k === "words" || st.k === "review") && st.words.length === 0;
+
+export function Session({ day, onExit, startAt = 0, resume = false }: { day: number; onExit: () => void; startAt?: number; resume?: boolean }) {
   const s = useStore();
-  const [steps] = useState(() => {
+  // either continue the saved session of this lesson, or plan a new one
+  const [init] = useState(() => {
     const now = Date.now();
-    const plan = planSession(getState(), day, now);
+    const saved = getState().active;
+    if (resume && saved && saved.day === day) {
+      const steps = refresh(saved.steps, now);
+      const completed = new Set(saved.stats.completed);
+      let i = Math.min(saved.i, steps.length - 1);
+      // a word deck that was finished card by card before leaving counts as done
+      while (i < steps.length - 1 && emptyDeck(steps[i])) { completed.add(i); i++; }
+      return { steps, i, stats: { ...saved.stats, completed } as Stats, started: saved.started };
+    }
+    const steps = planSession(getState(), day, now);
     // fix this lesson's new words the first time it is opened, so a restart cannot pull in more
     if (!getState().intro[day]) {
       const ids = lessonWords(getState(), day, now).map((w) => w.id);
       update((st) => (st.intro[day] ? st : { ...st, intro: { ...st.intro, [day]: ids } }));
     }
-    return plan;
+    const stats: Stats = { review: [0, 0], listen: [0, 0], build: [0, 0], newKnown: 0, newTotal: 0, missed: null, completed: new Set() };
+    return { steps, i: Math.min(startAt, steps.length - 1), stats, started: now };
   });
-  const [i, setI] = useState(() => Math.min(startAt, steps.length - 1));
-  const stats = useRef<Stats>({ review: [0, 0], listen: [0, 0], build: [0, 0], newKnown: 0, newTotal: 0, missed: null, completed: new Set() });
+  const steps = init.steps;
+  const [i, setI] = useState(init.i);
+  const stats = useRef<Stats>(init.stats);
+  // save the position after every step, so quitting the app loses nothing but the step in progress
+  useEffect(() => {
+    if (steps[i].k === "summary") return; // the summary closes the session itself
+    const st = stats.current;
+    update((x) => ({ ...x, active: { day, i, steps, started: init.started, stats: { ...st, completed: [...st.completed] } } }));
+  }, [i]); // eslint-disable-line
   const step = steps[i];
   const L = LESSONS[day];
   const [title, why] = STEP_INFO[step.k];
@@ -146,6 +175,7 @@ function Summary({ day, stats, stepCount, onExit }: { day: number; stats: Stats;
       ...s,
       done: c.counted && !s.done.includes(day) ? [...s.done, day] : s.done,
       tested: c.counted ? s.tested.filter((d) => d !== day) : s.tested,
+      active: null, // the session is over; nothing left to resume
       retry: stats.missed ?? s.retry, // a skipped Speak step must not wipe last session's list
       pace: c.next,
       skills: {

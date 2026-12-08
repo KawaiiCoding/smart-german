@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 import { review, type Card } from "./srs";
 import type { Pace } from "./pace";
 import { DEFAULT_PROFILE, type Profile } from "../lib/profile";
+import type { Step } from "./plan";
 
 export interface SessionLog {
   day: number;
@@ -10,6 +11,15 @@ export interface SessionLog {
   total: number;
   newWords: number;
   pace: Pace;
+}
+
+/** A session that was started and not finished: enough to continue exactly at the same step. */
+export interface ActiveSession {
+  day: number;
+  i: number; // current step
+  steps: Step[]; // the plan as it was made, so the same words and sentences come back
+  stats: { review: [number, number]; listen: [number, number]; build: [number, number]; newKnown: number; newTotal: number; missed: [string, string][] | null; completed: number[] };
+  started: number;
 }
 
 export interface State {
@@ -22,6 +32,7 @@ export interface State {
   skills: { listen: [number, number]; build: [number, number]; chunks: [number, number] }; // [correct, total]
   sim: Record<number, [number, number]>; // per interview question: [kept talking, rounds]
   profile: Profile; // the learner's own details; never leaves this device except in a backup file they save themselves
+  active: ActiveSession | null;
   tarzan: number; // next upgrade prompt, so sessions do not restart at the first one
   intro: Record<number, string[]>; // ids of the new words chosen for each lesson, fixed once chosen
   retry: [string, string][]; // sentences missed last time, repeated in the next session
@@ -33,7 +44,7 @@ export interface State {
 const KEY = "deutsch-os.v1";
 const fresh = (): State => ({
   v: 1, placed: false, placement: null, done: [], tested: [], cards: {},
-  skills: { listen: [0, 0], build: [0, 0], chunks: [0, 0] }, sim: {}, profile: { ...DEFAULT_PROFILE }, tarzan: 0, intro: {}, retry: [], log: [], pace: "normal", mute: false,
+  skills: { listen: [0, 0], build: [0, 0], chunks: [0, 0] }, sim: {}, profile: { ...DEFAULT_PROFILE }, active: null, tarzan: 0, intro: {}, retry: [], log: [], pace: "normal", mute: false,
 });
 
 function load(): State {
@@ -87,4 +98,5 @@ export function importState(json: string): boolean {
     return true;
   } catch { return false; }
 }
+export const clearActive = () => update((s) => ({ ...s, active: null }));
 export const toggleMute = () => update((s) => ({ ...s, mute: !s.mute }));

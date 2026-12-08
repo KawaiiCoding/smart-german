@@ -1,4 +1,4 @@
-import { Button, Card, Group, NumberInput, Progress as Bar, SimpleGrid, Stack, Table, Text, TextInput, Title } from "@mantine/core";
+import { Card, Progress as Bar, Stack, Table, Text, Title } from "@mantine/core";
 import { QA } from "../content/interview";
 import { LESSONS } from "../content/days";
 import { ALL_WORDS } from "../content/words";
@@ -6,25 +6,7 @@ import { expectedKnown } from "../engine/srs";
 import { forecast, wilson } from "../engine/level";
 import { NEW_WORDS } from "../engine/pace";
 import { levelOf, lessonsWithEvidence, pct } from "../engine/insight";
-import { exportState, importState, resetAll, setProfile, useStore } from "../engine/store";
-import { DEFAULT_PROFILE } from "../lib/profile";
-import { De } from "../exercises/common";
-
-function saveBackup() {
-  const url = URL.createObjectURL(new Blob([exportState()], { type: "application/json" }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `deutsch-os-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-async function restoreBackup(e: React.ChangeEvent<HTMLInputElement>) {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  const ok = window.confirm("Replace the progress in this browser with the backup file?") && importState(await file.text());
-  if (!ok) window.alert("Nothing was restored. The file was not a Deutsch OS backup, or you cancelled.");
-  e.target.value = "";
-}
+import { useStore } from "../engine/store";
 
 export function ProgressPage() {
   const s = useStore();
@@ -98,38 +80,6 @@ export function ProgressPage() {
         )}
       </Card>
 
-      <Card withBorder>
-        <Text fw={600}>Your details</Text>
-        <Text size="sm" c="dimmed">Practice sentences and model answers use these, so that what you rehearse is true for you. They are stored only in this browser. The app has no server and sends nothing anywhere; the published app contains only the sample person.</Text>
-        <SimpleGrid cols={{ base: 1, xs: 2 }} mt="sm">
-          <TextInput label="First name" value={s.profile.name} onChange={(e) => setProfile({ name: e.currentTarget.value })} />
-          <TextInput label="City you live in" value={s.profile.city} onChange={(e) => setProfile({ city: e.currentTarget.value })} />
-          <TextInput label="Country of origin, in German" description="for example Kanada, Indien, die Türkei" value={s.profile.country} onChange={(e) => setProfile({ country: e.currentTarget.value })} />
-          <TextInput label="Country of origin, in English" value={s.profile.countryEn} onChange={(e) => setProfile({ countryEn: e.currentTarget.value })} />
-          <TextInput label="Your job, in German" description="for example Ingenieurin, Koch, Pflegerin" value={s.profile.job} onChange={(e) => setProfile({ job: e.currentTarget.value })} />
-          <TextInput label="Your job, in English, with a / an" value={s.profile.jobEn} onChange={(e) => setProfile({ jobEn: e.currentTarget.value })} />
-          <NumberInput label="Years you have lived in Germany" min={1} max={80} value={s.profile.years} onChange={(v) => setProfile({ years: Number(v) || 1 })} />
-          <TextInput label="Year you arrived" value={s.profile.year} onChange={(e) => setProfile({ year: e.currentTarget.value })} />
-        </SimpleGrid>
-        <Text size="sm" mt="sm">Preview: <De>{"Ich heiße {name}. Ich komme aus {country} und wohne seit {yearsDe} in {city}. Ich arbeite als {job}."}</De></Text>
-        <Group mt="sm"><Button variant="subtle" size="compact-sm" onClick={() => setProfile({ ...DEFAULT_PROFILE })}>Back to the sample person</Button></Group>
-      </Card>
-
-      <Card withBorder>
-        <Text fw={600}>Backup</Text>
-        <Text size="sm" c="dimmed">Progress is stored only in this browser. A phone can clear it if the app is unused for a while, and the home-screen app keeps its own separate copy. Save a file now and then. The file contains your details from the form above, so keep it private.</Text>
-        <Group mt="sm">
-          <Button variant="default" onClick={saveBackup}>Save a backup file</Button>
-          <Button variant="default" component="label">
-            Restore from a file
-            <input type="file" accept="application/json,.json" hidden onChange={restoreBackup} />
-          </Button>
-        </Group>
-      </Card>
-
-      <Group justify="flex-end">
-        <Button variant="subtle" color="red" onClick={() => { if (window.confirm("Delete all progress and start again with the placement test?")) resetAll(); }}>Reset all progress</Button>
-      </Group>
     </Stack>
   );
 }

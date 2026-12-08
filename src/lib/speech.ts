@@ -1,11 +1,20 @@
-// Text-to-speech through the browser's built-in German voice. Works offline when the
-// operating system has a German voice installed; silently does nothing otherwise.
-const supported = () => typeof window !== "undefined" && "speechSynthesis" in window;
+// Text-to-speech through the device's built-in German voice. Works offline when the operating
+// system has a German voice installed.
+//
+// iOS rules this file is written around:
+//  - speak() must be called synchronously inside a tap until speech has been started once;
+//    anything deferred with a timer is silently dropped;
+//  - after that first tap-started utterance, speech started from code is allowed.
+const supported = () => typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 
+export function germanVoices(): SpeechSynthesisVoice[] {
+  return supported() ? speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().replace("_", "-").startsWith("de")) : [];
+}
 function germanVoice(): SpeechSynthesisVoice | undefined {
-  const all = speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith("de"));
-  // prefer a standard German (de-DE) on-device voice over regional or novelty voices
-  return all.find((v) => v.lang === "de-DE" && v.localService) ?? all.find((v) => v.lang === "de-DE") ?? all[0];
+  const all = germanVoices();
+  const de = all.filter((v) => v.lang.replace("_", "-") === "de-DE");
+  // a standard on-device German voice if there is one, otherwise any German voice
+  return de.find((v) => v.localService) ?? de[0] ?? all[0];
 }
 
 function utter(text: string): SpeechSynthesisUtterance {
@@ -19,31 +28,48 @@ function utter(text: string): SpeechSynthesisUtterance {
 
 export function say(text: string) {
   if (!supported()) return;
-  const u = utter(text);
-  if (speechSynthesis.speaking || speechSynthesis.pending) {
-    // WebKit can drop an utterance queued in the same tick as cancel()
-    speechSynthesis.cancel();
-    window.setTimeout(() => speechSynthesis.speak(u), 60);
-  } else speechSynthesis.speak(u);
+  // Everything here stays synchronous: on iOS a speak() that is delayed by a timer loses the tap
+  // that allows it. cancel() clears anything still playing; resume() un-sticks a paused engine.
+  speechSynthesis.cancel();
+  speechSynthesis.resume();
+  speechSynthesis.speak(utter(text));
 }
 
 /**
- * iOS Safari only lets a page speak after speech has been started once from a real user action.
- * Sentences spoken automatically (a card turns, a question appears) are triggered from code, so
- * every tap tries a silent utterance until one has actually started.
+ * The first tap anywhere starts one empty utterance. That is enough for iOS to allow the speech
+ * the app starts by itself afterwards (a new card, a new question). It runs once and never
+ * touches the queue again, so it cannot interfere with a sentence the same tap asks for.
  */
 export function unlockSpeechOnFirstTouch() {
   if (!supported()) return;
-  let unlocked = false;
   const unlock = () => {
-    if (unlocked || speechSynthesis.speaking) return;
-    const u = new SpeechSynthesisUtterance(" ");
-    u.volume = 0;
-    u.onstart = () => { unlocked = true; window.removeEventListener("click", unlock, true); window.removeEventListener("touchend", unlock, true); };
-    speechSynthesis.speak(u);
+    window.removeEventListener("touchend", unlock, true);
+    window.removeEventListener("click", unlock, true);
+    speechSynthesis.speak(new SpeechSynthesisUtterance(""));
   };
-  window.addEventListener("click", unlock, true);
   window.addEventListener("touchend", unlock, true);
+  window.addEventListener("click", unlock, true);
+  // voices load asynchronously; asking early means they are there by the first sentence
+  speechSynthesis.getVoices();
+}
+
+export interface SoundCheck { supported: boolean; voices: number; german: number; voice: string; result: "started" | "no response" | string }
+
+/** Speak a test sentence and report what the browser did. Must be called from a tap. */
+export function soundCheck(): Promise<SoundCheck> {
+  const base = { supported: supported(), voices: 0, german: 0, voice: "" };
+  if (!base.supported) return Promise.resolve({ ...base, result: "not supported by this browser" });
+  const v = germanVoice();
+  const info = { ...base, voices: speechSynthesis.getVoices().length, german: germanVoices().length, voice: v ? `${v.name} (${v.lang})` : "" };
+  return new Promise((resolve) => {
+    const u = utter("Guten Tag. Der Ton funktioniert.");
+    const timer = window.setTimeout(() => resolve({ ...info, result: "no response" }), 3000);
+    u.onstart = () => { window.clearTimeout(timer); resolve({ ...info, result: "started" }); };
+    u.onerror = (e) => { window.clearTimeout(timer); resolve({ ...info, result: `error: ${e.error}` }); };
+    speechSynthesis.cancel();
+    speechSynthesis.resume();
+    speechSynthesis.speak(u);
+  });
 }
 
 export const shuffle = <T,>(a: T[]): T[] => {

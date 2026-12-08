@@ -71,3 +71,6 @@ button, .tile, .brick, .de { touch-action: manipulation; }
   .printpack .item .de, .printpack .item .en, .printpack .grp li .de, .printpack .grp li .en { display: inline; }
   .ref .grid2 { grid-template-columns: 1fr 1fr; } .ref .cols2 { columns: 2; }
 }
+
+/* iOS zooms the whole page when a focused field has text smaller than 16px */
+@media (hover: none) { input, textarea, select { font-size: 16px !important; } }

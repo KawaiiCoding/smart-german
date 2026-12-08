@@ -5,8 +5,8 @@ import "@mantine/core/styles.css";
 import "../src/app.css";
 import { createRoot } from "react-dom/client";
 import { AppShell, Container, MantineProvider, createTheme, Text } from "@mantine/core";
-import { update } from "../src/engine/store";
-import { applyPlacement } from "../src/engine/plan";
+import { getState, update } from "../src/engine/store";
+import { applyPlacement, planSession } from "../src/engine/plan";
 import { review } from "../src/engine/srs";
 import { EVERYDAY } from "../src/content/words";
 import { Home } from "../src/pages/Home";
@@ -14,6 +14,7 @@ import { Placement } from "../src/pages/Placement";
 import { ProgressPage } from "../src/pages/Progress";
 import { Reference } from "../src/pages/Reference";
 import { Session } from "../src/pages/Session";
+import { SettingsPage } from "../src/pages/Settings";
 
 const q = new URLSearchParams(location.search);
 const v = q.get("v") ?? "home";
@@ -27,10 +28,16 @@ if (v !== "placement") {
       log: [{ day: 1, date: now - 86_400_000, correct: 14, total: 16, newWords: 45, pace: "normal" }, { day: 2, date: now, correct: 15, total: 16, newWords: 45, pace: "normal" }] };
   });
 }
+if (q.get("paused")) {
+  // a lesson that was left at its third step
+  const steps = planSession(getState(), 3, now);
+  update((st) => ({ ...st, active: { day: 3, i: 2, steps, started: now, stats: { review: [20, 24], listen: [0, 0], build: [0, 0], newKnown: 0, newTotal: 0, missed: null, completed: [0, 1] } } }));
+}
 const screen =
   v === "placement" ? <Placement />
   : v === "progress" ? <ProgressPage />
   : v === "ref" ? <Reference />
+  : v === "settings" ? <SettingsPage />
   : v === "session" ? <Session day={+(q.get("day") ?? 0)} startAt={+(q.get("step") ?? 0)} onExit={() => {}} />
   : <Home onStart={() => {}} onFreeze={() => {}} onProfile={() => {}} />;
 

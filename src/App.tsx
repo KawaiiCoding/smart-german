@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { AppShell, Button, Card, Container, Group, Stack, Text, Title } from "@mantine/core";
-import { IconBook2, IconChartBar, IconHome } from "@tabler/icons-react";
+import { ActionIcon, AppShell, Button, Card, Container, Group, Stack, Text, Title } from "@mantine/core";
+import { IconBook2, IconChartBar, IconHome, IconSettings } from "@tabler/icons-react";
 import { useStore } from "./engine/store";
 import { Placement } from "./pages/Placement";
 import { Home } from "./pages/Home";
@@ -8,8 +8,9 @@ import { Session } from "./pages/Session";
 import { ProgressPage } from "./pages/Progress";
 import { Reference } from "./pages/Reference";
 import { ZeroFreeze } from "./exercises/ZeroFreeze";
+import { SettingsPage } from "./pages/Settings";
 
-type View = { name: "home" } | { name: "freeze" } | { name: "session"; day: number } | { name: "progress" } | { name: "ref" };
+type View = { name: "home" } | { name: "freeze" } | { name: "settings" } | { name: "session"; day: number; resume: boolean } | { name: "progress" } | { name: "ref" };
 
 export default function App() {
   const s = useStore();
@@ -31,6 +32,7 @@ export default function App() {
                 {nav("home", "Today", <IconHome size={16} />)}
                 {nav("progress", "Progress", <IconChartBar size={16} />)}
                 {nav("ref", "Look up", <IconBook2 size={16} />)}
+                <ActionIcon variant={view.name === "settings" ? "light" : "subtle"} size="lg" aria-label="Settings" onClick={() => go({ name: "settings" })}><IconSettings size={18} /></ActionIcon>
               </Group>
             )}
           </Group>
@@ -39,7 +41,8 @@ export default function App() {
       <AppShell.Main>
         <Container size="lg" pb={60} px={{ base: 0, sm: "md" }}>
           {!s.placed ? <Placement />
-            : view.name === "session" ? <Session key={view.day} day={view.day} onExit={() => go({ name: "home" })} />
+            : view.name === "session" ? <Session key={`${view.day}-${view.resume}`} day={view.day} resume={view.resume} onExit={() => go({ name: "home" })} />
+            : view.name === "settings" ? <SettingsPage />
             : view.name === "progress" ? <ProgressPage />
             : view.name === "ref" ? <Reference />
             : view.name === "freeze" ? (
@@ -48,7 +51,7 @@ export default function App() {
                 <Card withBorder padding="lg"><ZeroFreeze onDone={() => go({ name: "home" })} /></Card>
               </Stack>
             )
-            : <Home onStart={(day) => go({ name: "session", day })} onFreeze={() => go({ name: "freeze" })} onProfile={() => go({ name: "progress" })} />}
+            : <Home onStart={(day, resume = false) => go({ name: "session", day, resume })} onFreeze={() => go({ name: "freeze" })} onProfile={() => go({ name: "settings" })} />}
         </Container>
       </AppShell.Main>
     </AppShell>
