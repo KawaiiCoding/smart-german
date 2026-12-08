@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- German flag, full bleed: the phone rounds the corners itself -->
+  <rect width="512" height="171" fill="#000000"/>
+  <rect y="171" width="512" height="170" fill="#DD0000"/>
+  <rect y="341" width="512" height="171" fill="#FFCE00"/>
+  <!-- speech bubble: this is a speaking course -->
+  <path d="M146 132h220a44 44 0 0 1 44 44v136a44 44 0 0 1-44 44H262l-62 58v-58h-54a44 44 0 0 1-44-44V176a44 44 0 0 1 44-44z" fill="#ffffff"/>
+  <text x="256" y="312" text-anchor="middle" font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="190" fill="#111111">ß</text>
+</svg>
